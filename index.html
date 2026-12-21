@@ -244,6 +244,12 @@ html.js .me-cut{opacity:0;transform:translateY(30px);animation:inup 1.2s cubic-b
 .proj .art.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#0d1424e6)}
 .cap2{position:absolute;left:14px;bottom:10px;z-index:1;font-size:12.5px;font-weight:600;color:#d6e0f3}
 
+
+.alist li.withpic{grid-template-columns:7em minmax(0,1fr) 220px;align-items:center}
+.alist li.withpic img{width:220px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid var(--line);filter:saturate(.85) brightness(.92);transition:filter .4s,transform .4s}
+.alist li.withpic:hover img{filter:none;transform:scale(1.03)}
+@media(max-width:860px){.alist li.withpic{grid-template-columns:minmax(0,1fr)}.alist li.withpic img{width:100%;max-width:360px;margin-top:10px}}
+
 /* ===== liên hệ ===== */
 .contact{position:relative;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 110%,#1b3a80,var(--bg) 60%)}
 .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--cx,50%) var(--cy,40%),#3b82f62e,transparent 60%);pointer-events:none}
@@ -414,7 +420,7 @@ html.js .rv.in{opacity:1;transform:none}
         </div>
       </article>
       <article class="proj" style="--c:#166534">
-        <div class="art photo"><img src="img/khkt.jpg" alt="Đi thi Khoa học kỹ thuật cấp thành phố năm lớp 12" width="720" height="540" loading="lazy" style="object-position:50% 45%"><span class="cap2"><span class="vi">Ngày đi thi KHKT, lớp 12</span><span class="en">Science fair day, Grade 12</span></span></div>
+        <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true"><rect x="58" y="14" width="104" height="134" rx="6" fill="none" stroke="#ffc531" stroke-width="2.5" stroke-dasharray="7 6"/><text x="62" y="30" fill="#ffc531" font-size="11" font-weight="700" font-family="sans-serif">tree 0.97</text><circle cx="110" cy="62" r="34" fill="#15803d"/><circle cx="88" cy="74" r="22" fill="#16a34a"/><circle cx="132" cy="76" r="22" fill="#22c55e"/><rect x="104" y="92" width="12" height="52" rx="3" fill="#7c4a1e"/><text x="170" y="64" fill="#86efac" font-size="15" font-weight="800" font-family="sans-serif">CO₂</text><path d="M170 72c-8 10-8 20 0 30" fill="none" stroke="#86efac" stroke-width="2"/></svg></div>
         <div class="body">
           <p class="meta">2025–2026 · <span class="vi">Giải Nhì KHKT cấp thành phố</span><span class="en">2nd Prize, city science fair</span></p>
           <h3>TreeMath</h3>
@@ -490,7 +496,7 @@ html.js .rv.in{opacity:1;transform:none}
     <ul class="alist">
       <li><time>2025–2026</time><div><b class="vi">Giải Nhì, Khoa học kỹ thuật cấp thành phố</b><b class="en">Second Prize, HCMC Science &amp; Engineering Fair</b><span class="vi">Đề tài TreeMath, năm lớp 12.</span><span class="en">TreeMath project, Grade 12.</span></div></li>
       <li><time>2025–2026</time><div><b class="vi">Học sinh 3 tốt cấp Trung ương</b><b class="en">National "Three Goods" Student</b><span class="vi">Năm lớp 12.</span><span class="en">Grade 12.</span></div></li>
-      <li><time>2024–2025</time><div><b class="vi">Giải Ba, Khoa học kỹ thuật cấp thành phố</b><b class="en">Third Prize, HCMC Science &amp; Engineering Fair</b><span class="vi">Năm lớp 11.</span><span class="en">Grade 11.</span></div></li>
+      <li class="withpic"><time>2024–2025</time><div><b class="vi">Giải Ba, Khoa học kỹ thuật cấp thành phố</b><b class="en">Third Prize, HCMC Science &amp; Engineering Fair</b><span class="vi">Năm lớp 11.</span><span class="en">Grade 11.</span></div><img src="img/khkt.jpg" alt="Ngày đi thi Khoa học kỹ thuật năm lớp 11" width="720" height="540" loading="lazy"></li>
       <li><time>2024–2025</time><div><b class="vi">Giải Ba môn Vật lý, Olympic TP.HCM lớp 11</b><b class="en">Third Prize in Physics, HCMC Olympiad, Grade 11</b><span class="vi">Cuộc thi Olympic TP.HCM dành cho học sinh THPT, Sở GD&amp;ĐT TP.HCM.</span><span class="en">Ho Chi Minh City Olympiad for high-school students, HCMC Department of Education.</span></div></li>
     </ul>
   </div>
