@@ -85,6 +85,18 @@ html.js .hero h1 .c{opacity:0;transform:translateY(.5em) rotate(6deg);filter:blu
 @keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 @media(max-width:860px){.hero{align-items:flex-start;min-height:auto;padding-bottom:min(100vw,430px)}.hero .cap{left:16px;right:auto}.scroll-cue{display:none}}
 
+
+/* ===== nền phần đầu bằng CSS (chạy trên GPU, không tốn luồng chính) ===== */
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 12% 22%,#9fc0ffcc,transparent),radial-gradient(1px 1px at 34% 12%,#9fc0ff99,transparent),radial-gradient(1.4px 1.4px at 58% 30%,#9fc0ffb3,transparent),radial-gradient(1px 1px at 76% 16%,#9fc0ff99,transparent),radial-gradient(1.2px 1.2px at 88% 40%,#9fc0ffb3,transparent),radial-gradient(1px 1px at 22% 48%,#9fc0ff80,transparent),radial-gradient(1px 1px at 46% 6%,#9fc0ff80,transparent),radial-gradient(1.3px 1.3px at 66% 52%,#9fc0ff99,transparent),radial-gradient(1px 1px at 6% 66%,#9fc0ff80,transparent),radial-gradient(1px 1px at 94% 8%,#9fc0ff99,transparent)}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:62%;background-image:linear-gradient(#3b82f655 1px,transparent 1px),linear-gradient(90deg,#3b82f655 1px,transparent 1px);background-size:64px 64px;transform:perspective(520px) rotateX(68deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);animation:floor 3.2s linear infinite}
+@keyframes floor{to{background-position:0 64px}}
+.sky i{position:absolute;width:56px;height:56px;border:1.5px solid #6ea2ff8c;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.sky .s1{left:6%;top:18%}.sky .s2{left:44%;top:10%;border-color:#ffc5318c;width:44px;height:44px;border-radius:8px;animation-duration:22s}.sky .s3{left:84%;top:14%;width:70px;height:70px;clip-path:polygon(50% 0,100% 100%,0 100%);border:0;background:linear-gradient(#6ea2ff40,transparent)}.sky .s4{left:2%;top:58%;width:48px;height:48px;border-radius:50%;animation-duration:26s}.sky .s5{left:58%;top:70%;width:40px;height:40px;transform:rotate(45deg);animation-duration:30s}
+@keyframes spin{to{transform:rotate3d(1,1,0,360deg)}}
+#seq{position:absolute;left:49%;top:11%;width:min(29vw,400px);height:auto;aspect-ratio:1;pointer-events:none}
+@media(max-width:860px){#seq{left:-4vw;top:auto;bottom:24px;width:min(60vw,320px)}}
+@media (prefers-reduced-motion:reduce){.floor,.sky i{animation:none}}
+
 /* ===== băng chữ chạy ===== */
 .marquee{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;padding:18px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marquee .track{display:flex;width:max-content;animation:slide 38s linear infinite;will-change:transform}
@@ -215,7 +227,7 @@ html.js .in .bar2 i,html.js .bar2.in i{transform:none}
 
 /* ===== ảnh tách nền ở phần đầu ===== */
 .me-glow{position:absolute;right:max(2vw,0px);bottom:-10%;width:min(48vw,700px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#3b82f655,#3b82f61a 45%,transparent 70%);pointer-events:none}
-.me-cut{position:absolute;right:max(3vw,8px);bottom:0;height:min(86%,800px);width:auto;max-width:none;pointer-events:none;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.me-cut{position:absolute;right:max(1vw,8px);bottom:0;height:min(84%,780px);width:auto;max-width:none;pointer-events:none;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
 html.js .me-cut{opacity:0;transform:translateY(30px);animation:inup 1.2s cubic-bezier(.2,.7,.2,1) .2s forwards}
 @keyframes inup{to{opacity:1;transform:none}}
 @media(max-width:860px){.me-cut{height:min(96vw,420px);right:-12vw}.me-glow{width:90vw;right:-20vw;bottom:-6%}}
@@ -301,9 +313,9 @@ html.js .rv.in{opacity:1;transform:none}
 
 <header class="hero" id="top">
   <div class="me-glow" aria-hidden="true"></div>
-  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="sky" aria-hidden="true"><div class="floor"></div><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></div>
+  <canvas id="seq" width="512" height="512" role="img" aria-label="Hình chóp S.ABCD tự dựng và xoay"></canvas>
   <img class="me-cut" src="img/phuoc-cut.webp" alt="Nguyễn Hữu Phước" width="620" height="1100" fetchpriority="high">
-  <div id="labels" aria-hidden="true"></div>
   <div class="hero-in band">
     <div class="wrap">
       <div class="hero-text">
@@ -514,7 +526,6 @@ html.js .rv.in{opacity:1;transform:none}
   </div>
 </section>
 <footer><div class="wrap"><span>© 2026 Nguyễn Hữu Phước</span><span class="vi">Hình 3D chạy bằng Three.js.</span><span class="en">3D powered by Three.js.</span></div></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 {
@@ -539,166 +550,65 @@ html.js .rv.in{opacity:1;transform:none}
     el.setAttribute('aria-label', el.textContent);
   });
 
-  // ===== Cảnh 3D phần đầu trang =====
+  // ===== Hình chóp bằng chuỗi ảnh dựng sẵn (nhẹ hơn vẽ 3D trực tiếp) =====
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.getElementById('top');
-  const cv = document.getElementById('scene');
-  const lab = document.getElementById('labels');
-  if (window.THREE) {
-    const T = THREE;
-    const renderer = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
-    const scene = new T.Scene();
-    scene.fog = new T.Fog(0x0b1220, 8, 26);
-    const cam = new T.PerspectiveCamera(38, 1, 0.1, 100);
-    const camBase = new T.Vector3(0, 0.9, 9);
-
-    // sàn lưới trôi về phía người xem
-    const grid = new T.GridHelper(60, 60, 0x3b82f6, 0x1d3a75);
-    grid.material.transparent = true; grid.material.opacity = .35;
-    grid.position.y = -1.6;
-    scene.add(grid);
-
-    // bụi sao
-    const N = 500, sp = new Float32Array(N * 3);
-    for (let i = 0; i < N; i++) { sp[i*3] = (Math.random()-.5)*40; sp[i*3+1] = Math.random()*14 - 1; sp[i*3+2] = -Math.random()*24 + 4 }
-    const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(sp, 3));
-    const stars = new T.Points(sg, new T.PointsMaterial({color: 0x9fc0ff, size: .05, transparent: true, opacity: .8}));
-    scene.add(stars);
-
-    // các khối hình học nhỏ lơ lửng
-    const solids = [];
-    const shapes = [new T.BoxGeometry(.9,.9,.9), new T.OctahedronGeometry(.65), new T.TetrahedronGeometry(.7), new T.CylinderGeometry(.5,.5,1,6), new T.IcosahedronGeometry(.6), new T.ConeGeometry(.55,1,4), new T.DodecahedronGeometry(.55)];
-    const spots = [[-5.5,3.2,-4],[-2.8,-0.6,-7],[6.5,3.6,-6],[-7.5,0.6,-9],[3.2,4.4,-10],[8.5,-0.4,-8],[-4.2,4.8,-12]];
-    shapes.forEach((g, i) => {
-      const m = new T.LineSegments(new T.EdgesGeometry(g), new T.LineBasicMaterial({color: i % 3 === 1 ? 0xffc531 : 0x6ea2ff, transparent: true, opacity: .55}));
-      m.position.set(...spots[i]);
-      m.userData = {base: m.position.clone(), sp: .2 + Math.random()*.4, ph: Math.random()*6};
-      scene.add(m); solids.push(m);
-    });
-
-    // hình chóp S.ABCD
-    const g = new T.Group(); scene.add(g);
-    const P = {S:[0,1.9,0],A:[-1.2,0,1.2],B:[1.2,0,1.2],C:[1.2,0,-1.2],D:[-1.2,0,-1.2],O:[0,0,0]};
-    const V = {}; for (const k in P) V[k] = new T.Vector3(...P[k]);
-    const sec = new T.Mesh(new T.BufferGeometry().setFromPoints([V.S, V.A, V.C]), new T.MeshBasicMaterial({color:0x3b82f6, transparent:true, opacity:0, side:T.DoubleSide, depthWrite:false}));
-    g.add(sec);
-    const faces = new T.Mesh(new T.BufferGeometry().setFromPoints([['S','A','B'],['S','B','C'],['S','C','D'],['S','D','A']].flat().map(k => V[k])), new T.MeshBasicMaterial({color:0x9db8ff, transparent:true, opacity:0, side:T.DoubleSide, depthWrite:false}));
-    g.add(faces);
-    const mkLine = (color, dashed, glow) => {
-      const geo = new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]);
-      const mat = dashed ? new T.LineDashedMaterial({color, dashSize:.1, gapSize:.08, transparent:true}) : new T.LineBasicMaterial({color, transparent:true, opacity: glow ? .35 : 1});
-      const l = new T.Line(geo, mat); if (glow) l.scale.setScalar(1.004); g.add(l); return l;
-    };
-    const setSeg = (l, a, b, t) => {
-      const p = l.geometry.attributes.position;
-      p.setXYZ(0, a.x, a.y, a.z);
-      p.setXYZ(1, a.x + (b.x-a.x)*t, a.y + (b.y-a.y)*t, a.z + (b.z-a.z)*t);
-      p.needsUpdate = true; l.geometry.computeBoundingSphere();
-      if (l.material.isLineDashedMaterial) l.computeLineDistances();
-    };
-    // thứ tự dựng: đáy, rồi cạnh bên, rồi đường cao và đường chéo
-    const order = [['A','B'],['B','C'],['C','D'],['D','A'],['S','A'],['S','B'],['S','C'],['S','D']];
-    const edges = order.map(([a,b], i) => ({a, b, at: .25 + i*.22, solid: mkLine(0xe8eefb), dash: mkLine(0x7f93bd, true)}));
-    const extra = [['S','O',0xffc531,2.25],['A','C',0x8fb3f5,2.45],['B','D',0x8fb3f5,2.6]].map(([a,b,c,at]) => ({a, b, at, l: mkLine(c, true)}));
-    const dots = {};
-    const dotG = new T.SphereGeometry(.055, 16, 12);
-    for (const k in V) {
-      const d = new T.Mesh(dotG, new T.MeshBasicMaterial({color: k === 'O' ? 0xffc531 : 0xffffff}));
-      d.position.copy(V[k]); d.scale.setScalar(0); g.add(d); dots[k] = d;
+  const cv = document.getElementById('seq'), cx = cv.getContext('2d');
+  const NB = 40, NR = 72, pad = n => String(n).padStart(3, '0');
+  const load = src => { const im = new Image(); im.decoding = 'async'; im.src = src; im.decode().then(() => { im._d = 1 }, () => {}); return im };
+  const B = [], R = [];
+  const ok = im => im && im._d;
+  let L = null; fetch('img/seq/labels.json').then(r => r.json()).then(j => { L = j; shown = -1 }).catch(() => {});
+  let K = 1, FS = 24;
+  const fit = () => { K = Math.min(2, devicePixelRatio || 1) * cv.clientWidth / 512; FS = Math.max(24, 15 * 512 / Math.max(1, cv.clientWidth)); cv.width = cv.height = Math.round(512 * K); shown = -1 };
+  new ResizeObserver(fit).observe(cv);
+  const labels = (pa, pb, f) => {
+    if (!pa) return;
+    cx.font = `800 ${FS}px "Be Vietnam Pro", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    for (const k in pa) {
+      const a = pa[k], b = pb ? pb[k] : a, x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f, o = a[2] + (b[2] - a[2]) * f;
+      if (o <= .01) continue;
+      cx.globalAlpha = o; cx.shadowColor = k === 'O' ? '#b37800' : '#3b82f6'; cx.shadowBlur = 12;
+      cx.fillStyle = k === 'O' ? '#ffc531' : '#fff'; cx.fillText(k, x, y);
     }
-    const appear = {S:1.15, A:.1, B:.3, C:.5, D:.7, O:2.3};
-    const tags = {};
-    for (const k in V) { const el = document.createElement('b'); el.textContent = k; if (k === 'O') el.className = 'o'; lab.appendChild(el); tags[k] = el }
-
-    let wide = true;
-    const size = () => {
-      const w = hero.clientWidth, h = hero.clientHeight;
-      renderer.setSize(w, h, false);
-      cam.aspect = w / h; cam.updateProjectionMatrix();
-      wide = w > 860;
-      if (wide) { g.position.set(1.6, .8, 0); g.scale.setScalar(.6) }
-      else { g.position.set(-.5, -1.8, 0); g.scale.setScalar(.32) }
-    };
-    new ResizeObserver(size).observe(hero); size();
-
-    // tương tác: kéo để xoay, chuột tạo thị sai
-    let drag = null, spin = 0, mx = 0, my = 0, rx = .42, ry = .7;
-    hero.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; drag = [e.clientX, e.clientY]; hero.classList.add('drag') });
-    addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
-      if (!drag) return;
-      ry += (e.clientX - drag[0]) * .01; spin = (e.clientX - drag[0]) * .01;
-      rx = Math.max(-.1, Math.min(1.1, rx + (e.clientY - drag[1]) * .006));
-      drag = [e.clientX, e.clientY];
-    });
-    const end = () => { drag = null; hero.classList.remove('drag') };
-    addEventListener('pointerup', end); addEventListener('pointercancel', end);
-
-    const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - (1 - t) ** 3;
-    const tmp = new T.Vector3(), camLocal = new T.Vector3();
-    let t0 = null, last = 0, onScreen = true, built = false, lastScroll = 0, odd = false;
-    addEventListener('scroll', () => { lastScroll = performance.now() }, {passive: true});
-    const off = new T.Vector3();
-    new IntersectionObserver(es => { onScreen = es[0].isIntersecting }).observe(hero);
-
-    const frame = now => {
-      requestAnimationFrame(frame);
-      if (!onScreen || document.hidden || scrollY > hero.clientHeight * .9) { last = now; return }
-      // đang cuộn: tạm dừng vẽ 3D để trang cuộn mượt; bình thường vẽ 30 khung/giây là đủ cho chuyển động chậm
-      if (now - lastScroll < 200) { last = now; return }
-      odd = !odd; if (built && odd) return;
-      if (t0 === null) t0 = now;
-      const t = still ? 99 : (now - t0) / 1000;
-      const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
-      const scrollP = 0;
-
-      // dựng hình
-      if (!built) {
-        for (const e of edges) { const k = ease((t - e.at) / .35); setSeg(e.solid, V[e.a], V[e.b], k); setSeg(e.dash, V[e.a], V[e.b], k) }
-        for (const e of extra) setSeg(e.l, V[e.a], V[e.b], ease((t - e.at) / .4));
-        for (const k in dots) { const s = ease((t - appear[k]) / .3); dots[k].scale.setScalar(s); tags[k].style.setProperty('--o', s); tags[k].style.setProperty('--s', .6 + .4*s) }
-        if (t > 3.6) built = true;
-      }
-      sec.material.opacity = .4 * ease((t - 2.8) / .6) * (1 + .15*Math.sin(t*2));
-      faces.material.opacity = .06 * ease((t - 2.2) / .6);
-
-      // xoay
-      if (!drag) { spin *= .94; if (!still) ry += dt * .25 + spin * .2 }
-      g.rotation.set(rx + scrollP * .5, ry + scrollP * 1.6, 0);
-
-      // nét khuất
-      g.updateMatrixWorld();
-      camLocal.copy(cam.position); g.worldToLocal(camLocal);
-      const far = ['A','B','C','D'].reduce((m,k) => V[k].distanceTo(camLocal) > V[m].distanceTo(camLocal) ? k : m, 'A');
-      for (const e of edges) { const hid = e.a === far || e.b === far; e.solid.visible = !hid; e.dash.visible = hid }
-
-      // nền
-      if (!still) {
-        grid.position.z = (t * .6) % 1;
-        stars.rotation.y = t * .01;
-        for (const m of solids) {
-          m.rotation.x += dt * m.userData.sp; m.rotation.y += dt * m.userData.sp * .8;
-          m.position.y = m.userData.base.y + Math.sin(t * .6 + m.userData.ph) * .25;
-        }
-      }
-      cam.position.set(camBase.x + mx * .9, camBase.y - my * .5 + scrollP * 1.2, camBase.z + scrollP * 3);
-      cam.lookAt(wide ? .9 : 0, wide ? .55 : 0, 0);
-      renderer.render(scene, cam);
-
-      // nhãn đỉnh
-      const w = hero.clientWidth, h = hero.clientHeight;
-      for (const k in V) {
-        tmp.copy(V[k]);
-        if (k === 'S') tmp.y += .28; else if (k === 'O') tmp.z += .28; else tmp.add(off.set(V[k].x * .15, 0, V[k].z * .15));
-        tmp.applyMatrix4(g.matrixWorld).project(cam);
-        tags[k].style.translate = ((tmp.x + 1) / 2 * w) + 'px ' + ((1 - tmp.y) / 2 * h) + 'px';
-      }
-    };
-    requestAnimationFrame(frame);
-  }
-
+    cx.globalAlpha = 1; cx.shadowBlur = 0;
+  };
+  let mode = still ? 'rot' : 'build', bi = 0, ri = 0, shown = -1, onScreen = true, drag = null, lastY = scrollY, tB = 0;
+  const loadRot = () => { for (let i = 0; i < NR; i++) R[i] = load(`img/seq/r${pad(i)}.webp`) };
+  if (still) loadRot(); else { for (let i = 0; i < NB; i++) B[i] = load(`img/seq/b${pad(i)}.webp`); B[NB - 1].onload = loadRot; setTimeout(loadRot, 2500) }
+  const paint = () => {
+    cx.setTransform(K, 0, 0, K, 0, 0); cx.clearRect(0, 0, 512, 512);
+    if (mode === 'build') { const im = B[bi]; if (ok(im)) { cx.drawImage(im, 0, 0); if (L) labels(L.b[bi], null, 0) } return }
+    const n = ((ri % NR) + NR) % NR, i0 = Math.floor(n), f = n - i0, i1 = (i0 + 1) % NR, a = R[i0], b = R[i1];
+    if (!ok(a)) { if (ok(B[NB - 1])) { cx.drawImage(B[NB - 1], 0, 0); if (L) labels(L.b[NB - 1], null, 0) } return }
+    cx.globalAlpha = 1; cx.drawImage(a, 0, 0);
+    if (f > .02 && ok(b)) { cx.globalAlpha = f; cx.drawImage(b, 0, 0); cx.globalAlpha = 1 }
+    if (L) labels(L.r[i0], L.r[i1], f);
+  };
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting }).observe(hero);
+  hero.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; drag = e.clientX; hero.classList.add('drag') });
+  addEventListener('pointermove', e => { if (drag === null) return; ri -= (e.clientX - drag) * .12; drag = e.clientX });
+  const end = () => { drag = null; hero.classList.remove('drag') };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  let last = 0;
+  const tick = now => {
+    requestAnimationFrame(tick);
+    const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
+    const dy = scrollY - lastY; lastY = scrollY;
+    if (!onScreen || document.hidden) return;
+    if (mode === 'build') {
+      if (!tB) { if (!ok(B[0])) return; tB = now }
+      bi = Math.min(NB - 1, Math.floor((now - tB) / 1000 * 15));
+      if (bi === NB - 1 && ok(R[0])) { mode = 'rot'; ri = 0 }
+    } else {
+      if (drag === null && !still) ri += dt * 3.2;
+      ri += dy * .06;
+    }
+    const key = mode === 'build' ? bi : Math.round(ri * 20);
+    if (key !== shown) { shown = key; paint() }
+  };
+  requestAnimationFrame(tick);
+  if (still) { const draw1 = () => ok(R[0]) ? paint() : setTimeout(draw1, 200); draw1() }
 
   // ===== Hiện dần khi cuộn =====
   const rvSel = '.sec-head > *, .tile, .feature > *, .proj, .award, .alist li, .contact .wrap > *';
