@@ -199,6 +199,20 @@ html.js .in .bar2 i,html.js .bar2.in i{transform:none}
 .alist span{color:var(--mute);font-size:15px}
 @media(max-width:860px){.awards-top{grid-template-columns:minmax(0,1fr)}.alist li{grid-template-columns:minmax(0,1fr);gap:2px}}
 
+
+/* ===== ảnh khoảnh khắc ===== */
+.gallery{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 28px}
+.gallery figure{position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0a101d}
+.gallery .g1{grid-row:span 2}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gallery .g1 img{min-height:420px}
+.gallery .g2 img,.gallery .g3 img{aspect-ratio:4/3}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,#070b14f2);font-size:13.5px;color:#c9d5ec}
+.gallery figcaption b{display:block;font-size:16px;color:#fff}
+.gallery .g1 figcaption b{font-size:20px}
+@media(max-width:860px){.gallery{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.gallery .g1{grid-row:auto}.gallery .g1 img{min-height:0;aspect-ratio:4/3;object-position:50% 70%}.gallery .g1 figcaption b{font-size:16px}.gallery figcaption{padding:28px 14px 12px;font-size:12.5px}}
+
 /* ===== liên hệ ===== */
 .contact{position:relative;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 110%,#1b3a80,var(--bg) 60%)}
 .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--cx,50%) var(--cy,40%),#3b82f62e,transparent 60%);pointer-events:none}
@@ -271,7 +285,7 @@ html.js .rv.in{opacity:1;transform:none}
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track">
-  <span class="g">Giải Nhất UTE SV-STARTUP 2026</span><span>World Robot Contest 2026 · Beijing</span><span class="g">Giải Nhất Robo G 2024</span><span>Three.js</span><span>LLM · Gemini · Claude</span><span>YOLO · Detectron2</span><span class="g">Học sinh 3 tốt cấp Trung ương</span><span>React · TypeScript</span><span>Supabase</span><span>Python · PyTorch</span><span class="g">Giải Nhì KHKT cấp thành phố</span><span>Robotics</span>
+  <span class="g">Giải Nhất UTE SV-STARTUP 2026</span><span>World Robot Contest Finals 2026 · Beijing</span><span class="g">Giải Nhất Robo G 2024</span><span>Three.js</span><span>LLM · Gemini · Claude</span><span>YOLO · Detectron2</span><span class="g">Học sinh 3 tốt cấp Trung ương</span><span>React · TypeScript</span><span>Supabase</span><span>Python · PyTorch</span><span class="g">Giải Nhì KHKT cấp thành phố</span><span>Robotics</span>
 </div></div>
 
 <section class="band" id="ve-minh">
@@ -436,9 +450,14 @@ html.js .rv.in{opacity:1;transform:none}
       <div class="award blue tilt-able">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#7fb0ff" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="#7fb0ff" stroke-width="1.6"/><path d="M3 12h18" stroke="#7fb0ff" stroke-width="1.6"/></svg>
         <p class="yr">08/2026</p>
-        <h3>World Robot Contest 2026</h3>
-        <p class="vi">Thi đấu tại Bắc Kinh, hạng mục Stellar Action, qua UBTECH Việt Nam.</p><p class="en">Competed in Beijing, Stellar Action track, via UBTECH Vietnam.</p>
+        <h3>World Robot Contest Finals 2026</h3>
+        <p class="vi">Thi đấu tại Bắc Kinh: Embodied Intelligence Challenge, hạng mục Stellar Action, bảng quốc tế.</p><p class="en">Competed in Beijing: Embodied Intelligence Challenge, Stellar Action, International Group.</p>
       </div>
+    </div>
+    <div class="gallery">
+      <figure class="g1"><img src="img/wrc2026.jpg" alt="Lễ trao giải World Robot Contest Finals 2026 tại Bắc Kinh" width="1400" height="878" loading="lazy"><figcaption><b>World Robot Contest Finals 2026 · <span class="vi">Bắc Kinh</span><span class="en">Beijing</span></b><span>Embodied Intelligence Challenge · Stellar Action, International Group</span></figcaption></figure>
+      <figure class="g2"><img src="img/khkt.jpg" alt="Đi thi Khoa học kỹ thuật tại THPT Ngô Thời Nhiệm" width="720" height="540" loading="lazy"><figcaption><b class="vi">Thi Khoa học kỹ thuật</b><b class="en">Science &amp; engineering fair</b><span class="vi">THPT Ngô Thời Nhiệm</span><span class="en">Ngo Thoi Nhiem High School</span></figcaption></figure>
+      <figure class="g3"><img src="img/robog2024.jpg" alt="Chung kết Robo G 2024" width="720" height="540" loading="lazy"><figcaption><b class="vi">Chung kết Robo G 2024</b><b class="en">Robo G 2024 final</b><span class="vi">22/09/2024 · cuộc thi AI robot hình người đầu tiên tại Việt Nam</span><span class="en">22 Sep 2024 · Vietnam's first humanoid AI robot competition</span></figcaption></figure>
     </div>
     <ul class="alist">
       <li><time>2025–2026</time><div><b class="vi">Giải Nhì, Khoa học kỹ thuật cấp thành phố</b><b class="en">Second Prize, HCMC Science &amp; Engineering Fair</b><span class="vi">Đề tài TreeMath, năm lớp 12.</span><span class="en">TreeMath project, Grade 12.</span></div></li>
@@ -641,7 +660,7 @@ html.js .rv.in{opacity:1;transform:none}
 
 
   // ===== Hiện dần khi cuộn =====
-  const rvSel = '.sec-head > *, .tile, .feature > *, .proj, .award, .alist li, .contact .wrap > *';
+  const rvSel = '.sec-head > *, .tile, .feature > *, .proj, .award, .gallery figure, .alist li, .contact .wrap > *';
   const rvIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target) } }), {rootMargin: '0px 0px -8% 0px'});
   document.querySelectorAll(rvSel).forEach(el => {
     el.classList.add('rv');
