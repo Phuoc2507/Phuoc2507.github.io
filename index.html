@@ -7,7 +7,8 @@
 <meta name="description" content="Portfolio của Nguyễn Hữu Phước, sinh viên năm nhất ngành Robot và AI (HCM-UTE): dự án AI, robot, nghiên cứu và geo3d.">
 <meta property="og:title" content="Nguyễn Hữu Phước · Robot &amp; AI">
 <meta property="og:description" content="Sinh viên Robot & AI, HCM-UTE. Người sáng lập geo3d.io.vn: gõ đề bài, AI dựng hình 3D xoay được.">
-<link rel="icon" href="geo3d-icon.png">
+<meta property="og:image" content="https://phuoc2507.github.io/portrait.jpg">
+<link rel="icon" href="avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
@@ -197,6 +198,14 @@ html.js .rv.in{opacity:1;transform:none}
   .scroll-cue i{animation:none}
   .tilt{transition:none}
 }
+
+.idrow{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.idrow .kicker{margin:0}
+.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #3b82f6;box-shadow:0 0 0 5px #3b82f633,0 0 28px #3b82f688;pointer-events:auto}
+.cgrid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
+.portrait{margin:0;border-radius:22px;overflow:hidden;border:1px solid #2c3d61;box-shadow:0 30px 60px -24px #000,0 0 0 6px #3b82f61a;max-width:380px;transition:transform .3s}
+.portrait img{display:block;width:100%;height:auto}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px}}
 </style>
 </head>
 <body>
@@ -223,7 +232,7 @@ html.js .rv.in{opacity:1;transform:none}
   <div class="hero-in band">
     <div class="wrap">
       <div class="hero-text">
-        <p class="kicker"><span class="vi">Robot &amp; AI · HCM-UTE</span><span class="en">Robotics &amp; AI · HCM-UTE</span></p>
+        <div class="idrow"><img class="avatar" src="avatar.jpg" alt="Nguyễn Hữu Phước" width="64" height="64"><p class="kicker"><span class="vi">Robot &amp; AI · HCM-UTE</span><span class="en">Robotics &amp; AI · HCM-UTE</span></p></div>
         <h1><span class="vi">Mình là Nguyễn Hữu Phước.<br>Mình làm <b>AI</b> để giải bài toán thật.</span><span class="en">I'm Nguyễn Hữu Phước.<br>I build <b>AI</b> for real problems.</span></h1>
         <p class="role vi">Sinh viên năm nhất ngành Robot và Trí tuệ nhân tạo, ĐH Sư phạm Kỹ thuật TP.HCM. Từ hồi cấp 3, mình hay tự viết công cụ cho chính những gì mình thấy khó: hình không gian khó hình dung, cây xanh khó đo, robot phải tự quyết định. Dự án lớn nhất đến giờ là geo3d.</p>
         <p class="role en">First-year Robotics &amp; AI student at HCMC University of Technology and Education. Since high school I've built tools for things I found hard myself: solids you can't picture, trees you can't measure, robots that must decide on their own. My biggest project so far is geo3d.</p>
@@ -370,7 +379,9 @@ html.js .rv.in{opacity:1;transform:none}
 </section>
 
 <section class="contact band" id="lien-he">
-  <div class="wrap">
+  <div class="wrap cgrid">
+    <figure class="portrait tilt-me"><img src="portrait.jpg" alt="Nguyễn Hữu Phước" width="570" height="760" loading="lazy"></figure>
+    <div>
     <h2><span class="vi">Cùng làm gì đó nhé</span><span class="en">Let's build something</span></h2>
     <p class="lead vi">Mình muốn gặp người cùng quan tâm AI cho giáo dục, robot và sản phẩm có người dùng thật.</p>
     <p class="lead en">I'd love to meet people into AI for education, robotics and products with real users.</p>
@@ -379,6 +390,7 @@ html.js .rv.in{opacity:1;transform:none}
       <a class="btn" href="https://geo3d.io.vn">geo3d.io.vn</a>
       <a class="btn" href="mailto:phuocphuoc2507@gmail.com">phuocphuoc2507@gmail.com</a>
     </div>
+  </div>
   </div>
 </section>
 <footer><div class="wrap">© 2026 Nguyễn Hữu Phước</div></footer>
@@ -554,7 +566,7 @@ html.js .rv.in{opacity:1;transform:none}
   }
 
   // ===== Hiện dần khi cuộn =====
-  const rvSel = '.band h2, .lead, .hero-card, .card, .awards li, .tl > div, .skills li, .fig, .clist';
+  const rvSel = '.band h2, .lead, .hero-card, .card, .awards li, .tl > div, .skills li, .fig, .clist, .portrait';
   const rvIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target) } }), {rootMargin: '0px 0px -8% 0px'});
   document.querySelectorAll(rvSel).forEach((el, i) => {
     if (el.closest('.hero')) return;
@@ -587,7 +599,7 @@ html.js .rv.in{opacity:1;transform:none}
 
   // ===== Thẻ nghiêng 3D =====
   if (matchMedia('(hover: hover)').matches && !still) {
-    document.querySelectorAll('.card, .hero-card').forEach(c => {
+    document.querySelectorAll('.card, .hero-card, .portrait').forEach(c => {
       c.classList.add('tilt');
       const amt = c.classList.contains('hero-card') ? 3 : 8;
       c.addEventListener('pointermove', e => {
