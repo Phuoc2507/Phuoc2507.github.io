@@ -585,7 +585,41 @@ html.js .rv.in{opacity:1;transform:none}
     const x2 = p[0] * Math.cos(ay) + p[2] * Math.sin(ay), z2 = -p[0] * Math.sin(ay) + p[2] * Math.cos(ay); pts.push([x2, p[1] + .95, z2]) } return pts };
   const orbs = [orbit(1.2, 0), orbit(1.2, 2.09), orbit(1.2, 4.19)];
   const atom = {name:'atom', v:{N:[0,.95,0]}, e:[], orbs, balls:[['N',.3,'#ffb347','#c2410c']], tag:'⚛'};
-  const SH = [pyr, cube, ch4, atom, pyr];
+  // mặt cầu (geo3d): kinh tuyến, vĩ tuyến, tâm O và bán kính
+  const ring = (fn, n = 36) => { const o = []; for (let i = 0; i < n; i++) o.push(fn(i / n * Math.PI * 2)); return o };
+  const R0 = 1.2, sphere = {name:'sphere', v:{O:[0,.95,0], M:[R0*Math.cos(.5),.95+R0*.35,R0*Math.sin(.5)*.9]}, e:[], x:[['O','M','#ffc531']],
+    orbs:[ring(a => [R0*Math.cos(a), .95, R0*Math.sin(a)]), ring(a => [R0*Math.cos(a)*.8, .95+R0*.6, R0*Math.sin(a)*.8]), ring(a => [R0*Math.cos(a)*.8, .95-R0*.6, R0*Math.sin(a)*.8]),
+          ring(a => [R0*Math.cos(a), .95+R0*Math.sin(a), 0]), ring(a => [0, .95+R0*Math.sin(a), R0*Math.cos(a)])], still:true, balls:[['O',.07,'#ffe08a','#ffc531']]};
+  // cánh tay robot (ngành Robot, Robo G, WRC): các khớp chuyển động theo thời gian
+  const arm = {name:'arm', v:{}, e:[], arm:true};
+  const armPose = (tm) => {
+    const a0 = tm * .6, a1 = .5 + Math.sin(tm * 1.1) * .35, a2 = -1.0 + Math.sin(tm * 1.3 + 1) * .35, g = .25 + Math.sin(tm * 2) * .12;
+    const B = [0, -.2, 0], J1 = [0, .5, 0];
+    const dir = (pitch) => [Math.cos(pitch) * Math.cos(a0), Math.sin(pitch), Math.cos(pitch) * Math.sin(a0)];
+    const d1 = dir(a1), J2 = J1.map((v, i) => v + d1[i] * 1.4), d2 = dir(a1 + a2), J3 = J2.map((v, i) => v + d2[i] * 1.15);
+    const side = [-Math.sin(a0) * g, 0, Math.cos(a0) * g], d3 = dir(a1 + a2 - .6);
+    const G1 = J3.map((v, i) => v + side[i] + d3[i] * .3), G2 = J3.map((v, i) => v - side[i] + d3[i] * .3);
+    return {B, J1, J2, J3, G1, G2};
+  };
+  // mạng nơ-ron (AI): 3 lớp, tín hiệu chạy trên các đường nối
+  const L = [[-1.25,[ .6, 1.3]], [0,[0,.65,1.3,1.95]], [1.25,[.45,1.45]]], nn = {name:'nn', v:{}, e:[], balls:[], pulses:[]};
+  L.forEach(([x, ys], li) => ys.forEach((y, j) => { const k = 'n' + li + j; nn.v[k] = [x, y, (j % 2 ? .25 : -.25)]; nn.balls.push([k, .16, li === 1 ? '#c4b5fd' : '#bfdbfe', li === 1 ? '#6d28d9' : '#1d4ed8']) }));
+  for (let li = 0; li < 2; li++) L[li][1].forEach((_, a) => L[li + 1][1].forEach((_, b) => { nn.e.push(['n' + li + a, 'n' + (li + 1) + b]) }));
+  nn.plain = true;
+  // cây (TreeMath): phân nhánh 3D, lá xanh ở ngọn
+  const tree = {name:'tree', v:{r:[0,-.05,0]}, e:[], balls:[], plain:true, wood:true};
+  let tid = 0;
+  const grow = (k, p, d, len, depth) => {
+    const q = p.map((v, i) => v + d[i] * len), nk = 't' + (tid++); tree.v[nk] = q; tree.e.push([k, nk, depth]);
+    if (depth === 0) { tree.balls.push([nk, .17, '#86efac', '#15803d']); return }
+    [[.55, 0], [.55, 2.09], [.55, 4.19]].slice(0, depth > 2 ? 2 : 3).forEach(([tilt, az], j) => {
+      const az2 = az + depth * .9, nd = norm([d[0] + Math.sin(tilt) * Math.cos(az2), d[1] * Math.cos(tilt) + .2, d[2] + Math.sin(tilt) * Math.sin(az2)]);
+      grow(nk, q, nd, len * .68, depth - 1);
+    });
+  };
+  grow('r', [0, -.05, 0], [0, 1, 0], .75, 3);
+  const SH = [pyr, cube, arm, sphere, nn, tree, ch4, atom, pyr];
+  const SHN = ['pyr','cube','arm','sphere','nn','tree','ch4','atom','pyr'];
 
   // --- lấy mẫu hạt để chuyển dạng ---
   const NP = 150;
@@ -599,7 +633,9 @@ html.js .rv.in{opacity:1;transform:none}
     while (pts.length < NP) pts.push(pts[pts.length % Math.max(1, pts.length)] || [0, .95, 0]);
     return pts.slice(0, NP);
   };
+  { const P0 = armPose(0); arm.v = P0; arm.e = [['B','J1'],['J1','J2'],['J2','J3'],['J3','G1'],['J3','G2']]; arm.balls = [['J1',.12],['J2',.12],['J3',.12]] }
   const SP = SH.map(sample);
+  arm.v = {}; arm.e = []; arm.balls = null;
 
   // --- trạng thái ---
   let ry = .7, rx = .42, spin = 0, drag = null, t0 = null, last = 0, lastY = scrollY;
@@ -623,16 +659,30 @@ html.js .rv.in{opacity:1;transform:none}
   const drawShape = (s, al, bt, la, lw, time) => {
     if (al <= 0) return;
     cx.globalAlpha = al;
+    if (s.arm) {
+      const P = armPose(time), q = {}; for (const k in P) q[k] = proj(P[k]);
+      const base = ring(a => [Math.cos(a) * .65, -.2, Math.sin(a) * .65], 28).map(proj);
+      cx.beginPath(); base.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fillStyle = 'rgba(249,115,22,.18)'; cx.fill(); cx.strokeStyle = '#fdba74'; cx.lineWidth = lw * 1.4; cx.stroke();
+      [['B','J1',5],['J1','J2',4.4],['J2','J3',3.6],['J3','G1',2],['J3','G2',2]].forEach(([a, b, w]) => { cx.lineCap = 'round'; line(q[a], q[b], 1, '#e8eefb', lw * w) }); cx.lineCap = 'butt';
+      ['J1','J2','J3'].forEach(k => ball(q[k], .12, '#fde68a', '#f97316'));
+      cx.globalAlpha = 1; return;
+    }
     const q = {}; for (const k in s.v) q[k] = proj(s.v[k]);
+    if (s.plain) {
+      s.e.forEach(([a, b, d]) => line(q[a], q[b], 1, s.wood ? (d > 1 ? '#a16207' : '#65a30d') : 'rgba(165,180,252,.55)', s.wood ? lw * (1 + d * 1.1) : lw * 1.1));
+      if (s === nn) s.e.forEach(([a, b], i) => { const f = ((time * .8 + i * .137) % 1); const pa = s.v[a], pb = s.v[b]; ball(proj(pa.map((v, j) => v + (pb[j] - v) * f)), .045, '#ffffff', '#facc15') });
+      [...s.balls].sort((A, B) => q[A[0]][2] - q[B[0]][2]).forEach(([k, r, c1, c2]) => ball(q[k], r, c1, c2));
+      cx.globalAlpha = 1; return;
+    }
     const far = s.hide ? s.hide.reduce((m, k) => q[k][2] < q[m][2] ? k : m, s.hide[0]) : null;
     if (s.sec) { const a = ease((bt - 2.8) / .6); if (a > 0) poly(s.sec.map(k => q[k]), `rgba(59,130,246,${(.42 * a * al).toFixed(3)})`) }
     (s.x || []).forEach(([a, b, c], i) => line(q[a], q[b], ease((bt - 2.25 - i * .18) / .4), c, lw * 1.1, [5 * lw, 4 * lw]));
     s.e.forEach(([a, b], i) => { const hid = far && (a === far || b === far); line(q[a], q[b], ease((bt - .25 - i * .22) / .35), hid ? 'rgba(127,147,189,.9)' : '#e8eefb', hid ? lw * 1.1 : lw * 1.6, hid ? [6 * lw, 5 * lw] : null) });
-    if (s.orbs) s.orbs.forEach((o, j) => { const pp = o.map(proj); cx.setLineDash([]); cx.beginPath(); pp.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.strokeStyle = 'rgba(143,179,245,.85)'; cx.lineWidth = lw * 1.3; cx.stroke();
-      const e = o[Math.floor(((time * (6 + j * 2)) + j * 13) % o.length)]; const pe = proj(e); ball(pe, .09, '#ffffff', '#3b82f6') });
+    if (s.orbs) s.orbs.forEach((o, j) => { const pp = o.map(proj); cx.setLineDash([]); cx.beginPath(); pp.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.strokeStyle = s.still ? 'rgba(143,179,245,.55)' : 'rgba(143,179,245,.85)'; cx.lineWidth = lw * 1.3; cx.stroke();
+      if (s.still) return; const e = o[Math.floor(((time * (6 + j * 2)) + j * 13) % o.length)]; const pe = proj(e); ball(pe, .09, '#ffffff', '#3b82f6') });
     cx.setLineDash([]);
     if (s.balls) [...s.balls].sort((a, b) => q[a[0]][2] - q[b[0]][2]).forEach(([k, r, c1, c2]) => ball(q[k], r, c1, c2));
-    if (!s.balls && !s.orbs) for (const k in q) { const o = s === pyr ? ease((bt - ({S:1.15,A:.1,B:.3,C:.5,D:.7,O:2.3})[k]) / .3) : 1; if (o <= 0) continue; cx.globalAlpha = al * o; cx.fillStyle = k === 'O' ? '#ffc531' : '#fff'; cx.beginPath(); cx.arc(q[k][0], q[k][1], (k === 'O' ? 3 : 4) * lw, 0, 7); cx.fill() }
+    if (!s.balls && !s.orbs && !s.still) for (const k in q) { const o = s === pyr ? ease((bt - ({S:1.15,A:.1,B:.3,C:.5,D:.7,O:2.3})[k]) / .3) : 1; if (o <= 0) continue; cx.globalAlpha = al * o; cx.fillStyle = k === 'O' ? '#ffc531' : '#fff'; cx.beginPath(); cx.arc(q[k][0], q[k][1], (k === 'O' ? 3 : 4) * lw, 0, 7); cx.fill() }
     if (la > 0 && s.labels !== undefined || (la > 0 && s.name === 'cube')) {
       const FS = 13 * lw * 1.6; cx.font = `800 ${FS}px "Be Vietnam Pro", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
       const ctr = proj([0, .95, 0]);
@@ -653,9 +703,9 @@ html.js .rv.in{opacity:1;transform:none}
   };
 
   // --- bố cục: mốc cuộn của từng mục và vị trí neo ---
-  const secIds = ['ve-minh', 'du-an', 'giai-thuong', 'lien-he'];
+  const secSel = ['#ve-minh', '.tile.world', '#du-an', '.feature .nums', '.projects', '#giai-thuong', '.alist', '#lien-he'];
   let anchors = [], heroH = 1, vw = innerWidth, vh = innerHeight;
-  const measureFly = () => { vw = innerWidth; vh = innerHeight; heroH = hero.offsetHeight; anchors = secIds.map(id => document.getElementById(id).getBoundingClientRect().top + scrollY) };
+  const measureFly = () => { vw = innerWidth; vh = innerHeight; heroH = hero.offsetHeight; anchors = secSel.map(q => { const el = document.querySelector(q); return el ? el.getBoundingClientRect().top + scrollY : 1e9 }) };
   addEventListener('resize', measureFly); addEventListener('load', measureFly); new ResizeObserver(measureFly).observe(document.body); measureFly();
 
   const tick = now => {
@@ -673,7 +723,7 @@ html.js .rv.in{opacity:1;transform:none}
     const r = me.getBoundingClientRect();
     const handX = r.left + r.width * .67, handY = r.top + r.height * .47, handS = r.width * .36;
     // 2) vị trí đi theo ở góc dưới, to dần theo độ sâu trang
-    const endY = anchors[3] - vh * .2, prog = clamp((y - heroH * .3) / Math.max(1, endY - heroH * .3), 0, 1);
+    const endY = anchors[anchors.length - 1] - vh * .2, prog = clamp((y - heroH * .3) / Math.max(1, endY - heroH * .3), 0, 1);
     const dockS = small ? lerp(90, 140, prog) : lerp(170, 300, prog);
     const dockX = vw - dockS * (small ? .34 : .42) - (small ? 2 : 18), dockY = vh - dockS * (small ? .34 : .42) - (small ? 2 : 10);
     // 3) chỗ dừng dưới chữ ở mục Liên hệ
@@ -686,19 +736,19 @@ html.js .rv.in{opacity:1;transform:none}
     cv.style.opacity = small ? 1 - .25 * a1 * (1 - a2) : 1;
 
     // 4) hình nào: chuyển dạng ở khoảng 0.55 màn hình trước mỗi mục
-    const T = vh * .5; let i = 0, m = 0;
-    for (let k = 0; k < anchors.length; k++) { const st = anchors[k] - vh * .45; if (y >= st) { i = k + 1; m = 0 } else if (y >= st - T) { i = k; m = (y - (st - T)) / T; break } else break }
-    if (a2 > .5 && i < 4) { i = 4; m = 0 }
+    const NS = SH.length - 1; let i = 0, m = 0;
+    for (let k = 0; k < anchors.length; k++) { const st = anchors[k] - vh * .45, gap = k ? anchors[k] - anchors[k - 1] : 1e9, T = Math.min(vh * .5, gap * .75); if (y >= st) { i = k + 1; m = 0 } else if (y >= st - T) { i = k; m = (y - (st - T)) / T; break } else break }
+    if (a2 > .5 && i < NS) { i = NS; m = 0 }
     const lw = Math.max(1, BOX / S * .9);   // giữ nét mảnh đều khi thu nhỏ
     cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.clearRect(0, 0, BOX, BOX);
     // quầng sáng
     const glow = cx.createRadialGradient(BOX / 2, BOX / 2, 0, BOX / 2, BOX / 2, BOX * .42); glow.addColorStop(0, `rgba(59,130,246,${.22 + a1 * .08})`); glow.addColorStop(1, 'rgba(59,130,246,0)'); cx.fillStyle = glow; cx.fillRect(0, 0, BOX, BOX);
-    const la = ((1 - a1) + a2 * (i === 4 ? 1 : 0)) * clamp((S - 190) / 90, 0, 1);   // hình nhỏ thì ẩn nhãn cho gọn
+    const la = ((1 - a1) + a2 * (i === NS ? 1 : 0)) * clamp((S - 190) / 90, 0, 1);   // hình nhỏ thì ẩn nhãn cho gọn
     if (m <= 0) drawShape(SH[i], 1, i === 0 ? bt : 99, la, lw, t);
     else {
       drawShape(SH[i], 1 - ease(m / .3), i === 0 ? bt : 99, la * (1 - m), lw, t);
-      drawParticles(SP[i], SP[Math.min(i + 1, 4)], m, Math.sin(Math.min(1, m) * Math.PI) * .95 + .05);
-      drawShape(SH[Math.min(i + 1, 4)], ease((m - .7) / .3), 99, 0, lw, t);
+      drawParticles(SP[i], SP[Math.min(i + 1, NS)], m, Math.sin(Math.min(1, m) * Math.PI) * .95 + .05);
+      drawShape(SH[Math.min(i + 1, NS)], ease((m - .7) / .3), 99, 0, lw, t);
     }
   };
   requestAnimationFrame(tick);
