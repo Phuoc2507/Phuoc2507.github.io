@@ -58,7 +58,7 @@ nav .links a:hover,nav .links a.on{color:var(--ink);background:#ffffff12}
 .btn .ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
 
 /* ===== hero 3D ===== */
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 72% 42%,#16306a 0%,#0b1220 50%,var(--bg) 75%);min-height:min(100svh,920px);display:flex;align-items:center;touch-action:pan-y;cursor:grab}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 90% 70% at 62% 118%,#2459d6 0%,#163a8f 30%,#0b1736 58%,var(--bg) 80%),radial-gradient(ellipse 50% 45% at 88% 30%,#f9731626,transparent 70%),var(--bg);min-height:min(100svh,920px);display:flex;align-items:center;touch-action:pan-y;cursor:grab}
 .hero.drag{cursor:grabbing}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -90,7 +90,7 @@ html.js .hero h1 .c{opacity:0;transform:translateY(.5em) rotate(6deg);filter:blu
 
 /* ===== nền phần đầu bằng CSS (chạy trên GPU, không tốn luồng chính) ===== */
 .sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 12% 22%,#9fc0ffcc,transparent),radial-gradient(1px 1px at 34% 12%,#9fc0ff99,transparent),radial-gradient(1.4px 1.4px at 58% 30%,#9fc0ffb3,transparent),radial-gradient(1px 1px at 76% 16%,#9fc0ff99,transparent),radial-gradient(1.2px 1.2px at 88% 40%,#9fc0ffb3,transparent),radial-gradient(1px 1px at 22% 48%,#9fc0ff80,transparent),radial-gradient(1px 1px at 46% 6%,#9fc0ff80,transparent),radial-gradient(1.3px 1.3px at 66% 52%,#9fc0ff99,transparent),radial-gradient(1px 1px at 6% 66%,#9fc0ff80,transparent),radial-gradient(1px 1px at 94% 8%,#9fc0ff99,transparent)}
-.floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:62%;background-image:linear-gradient(#3b82f655 1px,transparent 1px),linear-gradient(90deg,#3b82f655 1px,transparent 1px);background-size:64px 64px;transform:perspective(520px) rotateX(68deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);animation:floor 3.2s linear infinite}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:24%;background-image:linear-gradient(#3b82f655 1px,transparent 1px),linear-gradient(90deg,#3b82f655 1px,transparent 1px);background-size:64px 64px;transform:perspective(520px) rotateX(68deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);animation:floor 3.2s linear infinite}
 @keyframes floor{to{background-position:0 64px}}
 .sky i{position:absolute;width:56px;height:56px;border:1.5px solid #6ea2ff8c;transform-style:preserve-3d;animation:spin 18s linear infinite}
 .sky .s1{left:6%;top:18%}.sky .s2{left:44%;top:10%;border-color:#ffc5318c;width:44px;height:44px;border-radius:8px;animation-duration:22s}.sky .s3{left:84%;top:14%;width:70px;height:70px;clip-path:polygon(50% 0,100% 100%,0 100%);border:0;background:linear-gradient(#6ea2ff40,transparent)}.sky .s4{left:2%;top:58%;width:48px;height:48px;border-radius:50%;animation-duration:26s}.sky .s5{left:58%;top:70%;width:40px;height:40px;transform:rotate(45deg);animation-duration:30s}
@@ -99,6 +99,22 @@ html.js .hero h1 .c{opacity:0;transform:translateY(.5em) rotate(6deg);filter:blu
 .me-cut{z-index:1}
 
 @media (prefers-reduced-motion:reduce){.floor,.sky i{animation:none}}
+
+
+/* nền phần đầu: cực quang chậm, đèn rọi theo chuột, đường chân trời sáng */
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(560px circle at var(--hx,70%) var(--hy,40%),#3b82f62e,transparent 60%)}
+.aurora{position:absolute;inset:-20%;pointer-events:none;overflow:hidden}
+.aurora b{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:.55;will-change:transform}
+.aurora b:nth-child(1){left:30%;top:10%;background:radial-gradient(circle,#2563eb55,transparent 62%);animation:drift1 22s ease-in-out infinite alternate}
+.aurora b:nth-child(2){left:55%;top:35%;background:radial-gradient(circle,#06b6d433,transparent 60%);animation:drift2 28s ease-in-out infinite alternate}
+.aurora b:nth-child(3){left:5%;top:45%;background:radial-gradient(circle,#f9731622,transparent 60%);animation:drift3 32s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-12vmax,8vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(10vmax,-10vmax) scale(.9)}}
+@keyframes drift3{to{transform:translate(14vmax,-6vmax) scale(1.2)}}
+.horizon{position:absolute;left:0;right:0;bottom:13%;height:2px;background:linear-gradient(90deg,transparent,#7fb0ff99 30%,#bcd5ff 50%,#7fb0ff99 70%,transparent);box-shadow:0 0 24px 6px #3b82f655}
+.floor{background-image:linear-gradient(#5b9bff80 1px,transparent 1px),linear-gradient(90deg,#5b9bff80 1px,transparent 1px)!important}
+@media(max-width:860px){.horizon{bottom:31%}}
+@media (prefers-reduced-motion:reduce){.aurora b{animation:none}}
 
 /* ===== băng chữ chạy ===== */
 .marquee{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;padding:18px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -318,7 +334,8 @@ html.js .rv.in{opacity:1;transform:none}
 
 <header class="hero" id="top">
   <div class="me-glow" aria-hidden="true"></div>
-  <div class="sky" aria-hidden="true"><div class="floor"></div><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></div>
+  <div class="aurora" aria-hidden="true"><b></b><b></b><b></b></div>
+  <div class="sky" aria-hidden="true"><div class="horizon"></div><div class="floor"></div><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></div>
   <img class="me-cut" src="img/phuoc-cut.webp" alt="Nguyễn Hữu Phước" width="620" height="1100" fetchpriority="high">
   <div class="hero-in band">
     <div class="wrap">
@@ -843,6 +860,7 @@ html.js .rv.in{opacity:1;transform:none}
   }
 
   // ===== Đèn rọi phần liên hệ =====
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--hx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--hy', (e.clientY - r.top) + 'px') });
   const ct = document.getElementById('lien-he');
   ct.addEventListener('pointermove', e => { const r = ct.getBoundingClientRect(); ct.style.setProperty('--cx', (e.clientX - r.left) + 'px'); ct.style.setProperty('--cy', (e.clientY - r.top) + 'px') });
 
