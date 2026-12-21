@@ -104,7 +104,7 @@ html.js .hero h1 .c{opacity:0;transform:translateY(.5em) rotate(6deg);filter:blu
 /* nền phần đầu: cực quang chậm, đèn rọi theo chuột, đường chân trời sáng */
 .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(560px circle at var(--hx,70%) var(--hy,40%),#3b82f62e,transparent 60%)}
 .aurora{position:absolute;inset:-20%;pointer-events:none;overflow:hidden}
-.aurora b{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:.55;will-change:transform}
+.aurora b{position:absolute;width:46vmax;height:46vmax;border-radius:50%;opacity:.55;will-change:transform}
 .aurora b:nth-child(1){left:30%;top:10%;background:radial-gradient(circle,#2563eb55,transparent 62%);animation:drift1 22s ease-in-out infinite alternate}
 .aurora b:nth-child(2){left:55%;top:35%;background:radial-gradient(circle,#06b6d433,transparent 60%);animation:drift2 28s ease-in-out infinite alternate}
 .aurora b:nth-child(3){left:5%;top:45%;background:radial-gradient(circle,#f9731622,transparent 60%);animation:drift3 32s ease-in-out infinite alternate}
@@ -114,6 +114,7 @@ html.js .hero h1 .c{opacity:0;transform:translateY(.5em) rotate(6deg);filter:blu
 .horizon{position:absolute;left:0;right:0;bottom:13%;height:2px;background:linear-gradient(90deg,transparent,#7fb0ff99 30%,#bcd5ff 50%,#7fb0ff99 70%,transparent);box-shadow:0 0 24px 6px #3b82f655}
 .floor{background-image:linear-gradient(#5b9bff80 1px,transparent 1px),linear-gradient(90deg,#5b9bff80 1px,transparent 1px)!important}
 @media(max-width:860px){.horizon{bottom:31%}}
+.hero.off .aurora b,.hero.off .floor,.hero.off .sky i{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.aurora b{animation:none}}
 
 /* ===== băng chữ chạy ===== */
@@ -860,6 +861,7 @@ html.js .rv.in{opacity:1;transform:none}
   }
 
   // ===== Đèn rọi phần liên hệ =====
+  new IntersectionObserver(es => hero.classList.toggle('off', !es[0].isIntersecting)).observe(hero);
   hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--hx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--hy', (e.clientY - r.top) + 'px') });
   const ct = document.getElementById('lien-he');
   ct.addEventListener('pointermove', e => { const r = ct.getBoundingClientRect(); ct.style.setProperty('--cx', (e.clientX - r.left) + 'px'); ct.style.setProperty('--cy', (e.clientY - r.top) + 'px') });
