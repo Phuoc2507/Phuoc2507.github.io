@@ -651,9 +651,12 @@ html.js .rv.in{opacity:1;transform:none}
   measure(); onScroll();
   new ResizeObserver(measure).observe(document.body);
 
-  // ===== Cuộn mượt (Lenis) cho chuột, bỏ qua màn cảm ứng và chế độ giảm chuyển động =====
-  if (window.Lenis && !still && matchMedia('(pointer: fine)').matches) {
-    const lenis = new Lenis({lerp: .085, wheelMultiplier: .9, anchors: {offset: -84}});
+  // ===== Cuộn mượt (Lenis): biến từng nấc chuột Windows thành chuyển động trôi đều =====
+  // Bật cho mọi máy dùng chuột/touchpad; màn cảm ứng vẫn cuộn gốc (Lenis không can thiệp chạm).
+  // Không phụ thuộc "giảm chuyển động" vì Windows hay tắt hiệu ứng động mặc định, khiến chuột bị khựng theo nấc.
+  if (window.Lenis) {
+    const lenis = new Lenis({duration: 1.15, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: true, wheelMultiplier: 1, anchors: {offset: -84}});
+    window.__lenis = lenis;
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf) };
     requestAnimationFrame(raf);
   }
