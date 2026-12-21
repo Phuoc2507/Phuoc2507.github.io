@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio của Nguyễn Hữu Phước, sinh viên năm nhất ngành Robot và AI (HCM-UTE), người sáng lập geo3d: dự án AI, robot, nghiên cứu và giải thưởng.">
 <meta property="og:title" content="Nguyễn Hữu Phước · Robot &amp; AI">
 <meta property="og:description" content="Sinh viên Robot & AI, HCM-UTE. Người sáng lập geo3d.io.vn. Best Performance Award, World Robot Contest Finals 2026. Giải Nhất UTE SV-STARTUP 2026.">
-<meta property="og:image" content="https://phuoc2507.github.io/portrait.jpg">
+<meta property="og:image" content="https://phuoc2507.github.io/img/og.jpg">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,6 +213,37 @@ html.js .in .bar2 i,html.js .bar2.in i{transform:none}
 .gallery .g1 figcaption b{font-size:20px}
 @media(max-width:860px){.gallery{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.gallery .g1{grid-row:auto}.gallery .g1 img{min-height:0;aspect-ratio:4/3;object-position:50% 70%}.gallery .g1 figcaption b{font-size:16px}.gallery figcaption{padding:28px 14px 12px;font-size:12.5px}}
 
+
+/* ===== ảnh tách nền ở phần đầu ===== */
+.me-glow{position:absolute;right:max(2vw,0px);bottom:-10%;width:min(48vw,700px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#3b82f655,#3b82f61a 45%,transparent 70%);pointer-events:none}
+.me-cut{position:absolute;right:max(3vw,8px);bottom:0;height:min(86%,800px);width:auto;max-width:none;pointer-events:none;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+html.js .me-cut{opacity:0;transform:translateY(30px);animation:inup 1.2s cubic-bezier(.2,.7,.2,1) .2s forwards}
+@keyframes inup{to{opacity:1;transform:none}}
+@media(max-width:860px){.me-cut{height:min(96vw,420px);right:-12vw}.me-glow{width:90vw;right:-20vw;bottom:-6%}}
+/* ô ảnh bento: người trên nền thương hiệu */
+.tile.photo{background:radial-gradient(circle at 50% 75%,#2a5bd0,#13254d 55%,#0a1226);display:flex;align-items:flex-end;justify-content:center}
+.tile.photo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:28px 28px;-webkit-mask:radial-gradient(circle at 50% 60%,#000,transparent 75%);mask:radial-gradient(circle at 50% 60%,#000,transparent 75%)}
+.tile.photo img{position:relative;width:auto;height:96%;object-fit:contain;object-position:50% 100%}
+/* ảnh đầu thẻ giải */
+.award{display:flex;flex-direction:column;padding:0}
+.award > :not(.aimg){margin-left:24px;margin-right:24px}
+.award .yr{margin-top:20px}
+.award > p:last-child{margin-bottom:24px}
+.aimg{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid #6b531066}
+.aimg img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) contrast(1.05) brightness(.92);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
+.aimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#1a1408cc);pointer-events:none}
+.award:hover .aimg img{transform:scale(1.05);filter:none}
+.art-geo{display:flex;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 110%,#ffc53155,#2a1f05 55%,#120d04)}
+.art-geo img{width:64px;height:64px;border-radius:16px;filter:none;box-shadow:0 0 40px #3b82f6aa}
+.art-geo span{font-size:40px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.art-geo::after{display:none}
+/* ảnh thật trong thẻ dự án */
+.proj .art.photo{height:220px;background:#0a101d}
+.proj .art.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) brightness(.9);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
+.proj:hover .art.photo img{transform:scale(1.05);filter:none}
+.proj .art.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#0d1424e6)}
+.cap2{position:absolute;left:14px;bottom:10px;z-index:1;font-size:12.5px;font-weight:600;color:#d6e0f3}
+
 /* ===== liên hệ ===== */
 .contact{position:relative;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 110%,#1b3a80,var(--bg) 60%)}
 .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--cx,50%) var(--cy,40%),#3b82f62e,transparent 60%);pointer-events:none}
@@ -264,7 +295,9 @@ html.js .rv.in{opacity:1;transform:none}
 </nav>
 
 <header class="hero" id="top">
+  <div class="me-glow" aria-hidden="true"></div>
   <canvas id="scene" aria-hidden="true"></canvas>
+  <img class="me-cut" src="img/phuoc-cut.webp" alt="Nguyễn Hữu Phước" width="620" height="1100" fetchpriority="high">
   <div id="labels" aria-hidden="true"></div>
   <div class="hero-in band">
     <div class="wrap">
@@ -296,7 +329,7 @@ html.js .rv.in{opacity:1;transform:none}
       <p class="lead en">Someone who likes turning hard things into things you can see, measure and use.</p>
     </div>
     <div class="bento">
-      <figure class="tile photo"><img src="portrait.jpg" alt="Nguyễn Hữu Phước" width="570" height="760" loading="lazy"><figcaption><b>Nguyễn Hữu Phước</b><span class="vi">TP. Hồ Chí Minh</span><span class="en">Ho Chi Minh City</span></figcaption></figure>
+      <figure class="tile photo"><img src="img/phuoc-cut.webp" alt="Nguyễn Hữu Phước" width="620" height="1100" loading="lazy"><figcaption><b>Nguyễn Hữu Phước</b><span class="vi">TP. Hồ Chí Minh</span><span class="en">Ho Chi Minh City</span></figcaption></figure>
       <div class="tile intro">
         <p class="vi">Mình bắt đầu từ robot thi đấu hồi cấp 3, rồi sang thị giác máy tính, rồi tới LLM. Giờ mình làm <b>geo3d</b>: một sản phẩm AI có hàng nghìn học sinh, giáo viên dùng thật, và mình tự lo từ code, AI, máy chủ tới thanh toán.</p>
         <p class="en">I started with competition robots in high school, moved to computer vision, then LLMs. Now I run <b>geo3d</b>: an AI product used by thousands of real students and teachers, where I handle everything from code and AI to servers and payments.</p>
@@ -381,7 +414,7 @@ html.js .rv.in{opacity:1;transform:none}
         </div>
       </article>
       <article class="proj" style="--c:#166534">
-        <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true"><rect x="58" y="14" width="104" height="134" rx="6" fill="none" stroke="#ffc531" stroke-width="2.5" stroke-dasharray="7 6"/><text x="62" y="30" fill="#ffc531" font-size="11" font-weight="700" font-family="sans-serif">tree 0.97</text><circle cx="110" cy="62" r="34" fill="#15803d"/><circle cx="88" cy="74" r="22" fill="#16a34a"/><circle cx="132" cy="76" r="22" fill="#22c55e"/><rect x="104" y="92" width="12" height="52" rx="3" fill="#7c4a1e"/><text x="170" y="64" fill="#86efac" font-size="15" font-weight="800" font-family="sans-serif">CO₂</text><path d="M170 72c-8 10-8 20 0 30" fill="none" stroke="#86efac" stroke-width="2"/></svg></div>
+        <div class="art photo"><img src="img/khkt.jpg" alt="Đi thi Khoa học kỹ thuật cấp thành phố năm lớp 12" width="720" height="540" loading="lazy" style="object-position:50% 45%"><span class="cap2"><span class="vi">Ngày đi thi KHKT, lớp 12</span><span class="en">Science fair day, Grade 12</span></span></div>
         <div class="body">
           <p class="meta">2025–2026 · <span class="vi">Giải Nhì KHKT cấp thành phố</span><span class="en">2nd Prize, city science fair</span></p>
           <h3>TreeMath</h3>
@@ -436,28 +469,23 @@ html.js .rv.in{opacity:1;transform:none}
     </div>
     <div class="awards-top">
       <div class="award gold tilt-able">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc531" d="M7 3h10v3h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A5 5 0 0 1 8.6 14 5 5 0 0 1 4 9V6h3V3Zm0 5H6v1a3 3 0 0 0 1.3 2.5A7 7 0 0 1 7 9.5V8Zm10 0v1.5a7 7 0 0 1-.3 2A3 3 0 0 0 18 9V8h-1Z"/></svg>
+        <div class="aimg"><img src="img/wrc2026.jpg" alt="Lễ trao Best Performance Award tại World Robot Contest Finals 2026, Bắc Kinh" width="1400" height="878" loading="lazy" style="object-position:50% 62%"></div>
         <p class="yr">08/2026 · <span class="vi">Quốc tế</span><span class="en">International</span></p>
         <h3>Best Performance Award · World Robot Contest Finals 2026</h3>
         <p class="vi">Bắc Kinh · Embodied Intelligence Challenge, hạng mục Stellar Action, bảng quốc tế.</p><p class="en">Beijing · Embodied Intelligence Challenge, Stellar Action, International Group.</p>
       </div>
       <div class="award gold tilt-able">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc531" d="M7 3h10v3h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A5 5 0 0 1 8.6 14 5 5 0 0 1 4 9V6h3V3Zm0 5H6v1a3 3 0 0 0 1.3 2.5A7 7 0 0 1 7 9.5V8Zm10 0v1.5a7 7 0 0 1-.3 2A3 3 0 0 0 18 9V8h-1Z"/></svg>
+        <div class="aimg art-geo"><img src="geo3d-icon.png" alt="" width="192" height="192"><span>geo3d</span></div>
         <p class="yr">2026</p>
         <h3 class="vi">Giải Nhất UTE SV-STARTUP 2026</h3><h3 class="en">First Prize, UTE SV-STARTUP 2026</h3>
         <p class="vi">Bảng 3, dự án geo3d. Được chọn đi vòng quốc gia.</p><p class="en">Group 3, project geo3d. Selected for the national round.</p>
       </div>
       <div class="award gold tilt-able">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc531" d="M7 3h10v3h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A5 5 0 0 1 8.6 14 5 5 0 0 1 4 9V6h3V3Zm0 5H6v1a3 3 0 0 0 1.3 2.5A7 7 0 0 1 7 9.5V8Zm10 0v1.5a7 7 0 0 1-.3 2A3 3 0 0 0 18 9V8h-1Z"/></svg>
+        <div class="aimg"><img src="img/robog2024.jpg" alt="Nhận giải tại chung kết Robo G 2024" width="720" height="540" loading="lazy" style="object-position:50% 70%"></div>
         <p class="yr">2024</p>
         <h3 class="vi">Giải Nhất Bảng B, Robo G 2024</h3><h3 class="en">First Prize, Group B, Robo G 2024</h3>
         <p class="vi">Cuộc thi robot AI toàn quốc của ĐH Văn Lang, IPPTech và UBTech.</p><p class="en">National AI robotics contest by Van Lang University, IPPTech and UBTech.</p>
       </div>
-    </div>
-    <div class="gallery">
-      <figure class="g1"><img src="img/wrc2026.jpg" alt="Lễ trao giải World Robot Contest Finals 2026 tại Bắc Kinh" width="1400" height="878" loading="lazy"><figcaption><b>Best Performance Award · World Robot Contest Finals 2026</b><span class="vi">Bắc Kinh · Embodied Intelligence Challenge · Stellar Action, International Group</span><span class="en">Beijing · Embodied Intelligence Challenge · Stellar Action, International Group</span></figcaption></figure>
-      <figure class="g2"><img src="img/khkt.jpg" alt="Đi thi Khoa học kỹ thuật tại THPT Ngô Thời Nhiệm" width="720" height="540" loading="lazy"><figcaption><b class="vi">Thi Khoa học kỹ thuật</b><b class="en">Science &amp; engineering fair</b><span class="vi">THPT Ngô Thời Nhiệm</span><span class="en">Ngo Thoi Nhiem High School</span></figcaption></figure>
-      <figure class="g3"><img src="img/robog2024.jpg" alt="Chung kết Robo G 2024" width="720" height="540" loading="lazy"><figcaption><b class="vi">Chung kết Robo G 2024</b><b class="en">Robo G 2024 final</b><span class="vi">22/09/2024 · cuộc thi AI robot hình người đầu tiên tại Việt Nam</span><span class="en">22 Sep 2024 · Vietnam's first humanoid AI robot competition</span></figcaption></figure>
     </div>
     <ul class="alist">
       <li><time>2025–2026</time><div><b class="vi">Giải Nhì, Khoa học kỹ thuật cấp thành phố</b><b class="en">Second Prize, HCMC Science &amp; Engineering Fair</b><span class="vi">Đề tài TreeMath, năm lớp 12.</span><span class="en">TreeMath project, Grade 12.</span></div></li>
@@ -583,8 +611,8 @@ html.js .rv.in{opacity:1;transform:none}
       renderer.setSize(w, h, false);
       cam.aspect = w / h; cam.updateProjectionMatrix();
       wide = w > 860;
-      if (wide) { g.position.set(2.75, .05, 0); g.scale.setScalar(.8) }
-      else { g.position.set(0, -2.15, 0); g.scale.setScalar(.55) }
+      if (wide) { g.position.set(1.6, .8, 0); g.scale.setScalar(.6) }
+      else { g.position.set(-.5, -1.8, 0); g.scale.setScalar(.32) }
     };
     new ResizeObserver(size).observe(hero); size();
 
@@ -660,7 +688,7 @@ html.js .rv.in{opacity:1;transform:none}
 
 
   // ===== Hiện dần khi cuộn =====
-  const rvSel = '.sec-head > *, .tile, .feature > *, .proj, .award, .gallery figure, .alist li, .contact .wrap > *';
+  const rvSel = '.sec-head > *, .tile, .feature > *, .proj, .award, .alist li, .contact .wrap > *';
   const rvIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target) } }), {rootMargin: '0px 0px -8% 0px'});
   document.querySelectorAll(rvSel).forEach(el => {
     el.classList.add('rv');
