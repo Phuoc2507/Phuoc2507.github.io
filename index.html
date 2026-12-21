@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -154,6 +154,49 @@ footer{background:var(--deep);color:#7f91b5;font-size:13px;padding:0 max(5vw,16p
 .skills span{color:var(--mute);font-size:15px}
 .hero h1{font-size:clamp(40px,5.6vw,68px)}
 @media(max-width:860px){.hc-body{grid-template-columns:minmax(0,1fr)}.hc-head .btn{margin-left:0}}
+/* v3: hiệu ứng 3D */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#16306a 0%,#0b1220 62%);color:#e8eefb;min-height:min(100svh,900px);display:flex;align-items:center;touch-action:pan-y;cursor:grab}
+.hero.drag{cursor:grabbing}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#labels b{position:absolute;font:800 22px "Baloo 2",sans-serif;color:#fff;transform:translate(-50%,-50%) scale(var(--s,1));opacity:var(--o,1);text-shadow:0 0 12px #3b82f6,0 1px 4px #0b1220}
+#labels b.o{color:#ffc531;font-size:18px;text-shadow:0 0 10px #b37800}
+.hero-in{position:relative;width:100%;pointer-events:none}
+.hero-in a,.hero-in .prize{pointer-events:auto}
+.hero-text{max-width:600px}
+.hero h1{font-size:clamp(36px,4.6vw,60px)}
+.kicker{display:inline-block;font-weight:600;font-size:14px;color:#9fc0ff;border:1px solid #2f4778;border-radius:99px;padding:6px 14px;margin-bottom:22px;background:#0b122099;backdrop-filter:blur(6px)}
+.hero .role{text-shadow:0 1px 12px #0b1220}
+.btn.ghost{background:#0b122099;backdrop-filter:blur(6px)}
+.btn.main{box-shadow:0 8px 30px -8px #3b82f6aa;transition:transform .2s,box-shadow .2s}
+.btn.main:hover{transform:translateY(-2px);box-shadow:0 14px 36px -8px #3b82f6}
+.hero .cap{position:absolute;right:max(5vw,16px);bottom:18px;margin:0;font-size:13px;color:#8fa3c8}
+.scroll-cue{position:absolute;left:50%;bottom:18px;width:26px;height:42px;border:2px solid #5d74a3;border-radius:14px;transform:translateX(-50%)}
+.scroll-cue i{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#9fc0ff;animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media(max-width:860px){
+  .hero{align-items:flex-start;min-height:auto;padding-bottom:min(100vw,420px)}
+  .hero .cap{left:16px;right:auto}
+  .scroll-cue{display:none}
+}
+/* hiện dần khi cuộn: chỉ ẩn khi có JS */
+html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+/* thẻ nghiêng 3D */
+.tilt{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s;will-change:transform;position:relative;overflow:hidden}
+.tilt::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#3b82f622,transparent 45%);opacity:0;transition:opacity .25s}
+.tilt:hover{box-shadow:0 24px 48px -20px #1e3a8a66}
+.tilt:hover::after{opacity:1}
+/* đèn rọi theo chuột ở phần liên hệ */
+.contact{position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--cx,70%) var(--cy,40%),#3b82f633,transparent 60%);pointer-events:none}
+.contact .wrap{position:relative}
+.figs .fig b{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+  html.js .rv{opacity:1;transform:none;transition:none}
+  .scroll-cue i{animation:none}
+  .tilt{transition:none}
+}
 </style>
 </head>
 <body>
@@ -174,28 +217,30 @@ footer{background:var(--deep);color:#7f91b5;font-size:13px;padding:0 max(5vw,16p
   </div>
 </nav>
 
-<header class="hero band" id="top">
-  <div class="wrap">
-    <div>
-      <h1><span class="vi">Mình là Nguyễn Hữu Phước.<br>Mình làm <b>AI</b> để giải bài toán thật.</span><span class="en">I'm Nguyễn Hữu Phước.<br>I build <b>AI</b> for real problems.</span></h1>
-      <p class="role vi">Sinh viên năm nhất ngành Robot và Trí tuệ nhân tạo, ĐH Sư phạm Kỹ thuật TP.HCM. Từ hồi cấp 3, mình hay tự viết công cụ cho chính những gì mình thấy khó: hình không gian khó hình dung, cây xanh khó đo, robot phải tự quyết định. Dự án lớn nhất đến giờ là geo3d.</p>
-      <p class="role en">First-year Robotics &amp; AI student at HCMC University of Technology and Education. Since high school I've built tools for things I found hard myself: solids you can't picture, trees you can't measure, robots that must decide on their own. My biggest project so far is geo3d.</p>
-      <div class="prize">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc531" d="M7 3h10v3h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A5 5 0 0 1 8.6 14 5 5 0 0 1 4 9V6h3V3Zm0 5H6v1a3 3 0 0 0 1.3 2.5A7 7 0 0 1 7 9.5V8Zm10 0v1.5a7 7 0 0 1-.3 2A3 3 0 0 0 18 9V8h-1Z"/></svg>
-        <span class="vi"><b>Giải Nhất UTE SV-STARTUP 2026</b> (Bảng 3), được chọn đi vòng quốc gia</span>
-        <span class="en"><b>First Prize, UTE SV-STARTUP 2026</b> (Group 3), selected for the national round</span>
+<header class="hero" id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="hero-in band">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="kicker"><span class="vi">Robot &amp; AI · HCM-UTE</span><span class="en">Robotics &amp; AI · HCM-UTE</span></p>
+        <h1><span class="vi">Mình là Nguyễn Hữu Phước.<br>Mình làm <b>AI</b> để giải bài toán thật.</span><span class="en">I'm Nguyễn Hữu Phước.<br>I build <b>AI</b> for real problems.</span></h1>
+        <p class="role vi">Sinh viên năm nhất ngành Robot và Trí tuệ nhân tạo, ĐH Sư phạm Kỹ thuật TP.HCM. Từ hồi cấp 3, mình hay tự viết công cụ cho chính những gì mình thấy khó: hình không gian khó hình dung, cây xanh khó đo, robot phải tự quyết định. Dự án lớn nhất đến giờ là geo3d.</p>
+        <p class="role en">First-year Robotics &amp; AI student at HCMC University of Technology and Education. Since high school I've built tools for things I found hard myself: solids you can't picture, trees you can't measure, robots that must decide on their own. My biggest project so far is geo3d.</p>
+        <div class="prize">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc531" d="M7 3h10v3h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A5 5 0 0 1 8.6 14 5 5 0 0 1 4 9V6h3V3Zm0 5H6v1a3 3 0 0 0 1.3 2.5A7 7 0 0 1 7 9.5V8Zm10 0v1.5a7 7 0 0 1-.3 2A3 3 0 0 0 18 9V8h-1Z"/></svg>
+          <span class="vi"><b>Giải Nhất UTE SV-STARTUP 2026</b> (Bảng 3), được chọn đi vòng quốc gia</span>
+          <span class="en"><b>First Prize, UTE SV-STARTUP 2026</b> (Group 3), selected for the national round</span>
+        </div>
+        <div class="btns">
+          <a class="btn main" href="#du-an"><span class="vi">Xem dự án</span><span class="en">See projects</span> →</a>
+          <a class="btn ghost" href="https://geo3d.io.vn"><span class="vi">Dùng thử geo3d</span><span class="en">Try geo3d</span></a>
+        </div>
       </div>
-      <div class="btns">
-        <a class="btn main" href="#du-an"><span class="vi">Xem dự án</span><span class="en">See projects</span> →</a>
-        <a class="btn" href="https://geo3d.io.vn"><span class="vi">Dùng thử geo3d</span><span class="en">Try geo3d</span></a>
-      </div>
-    </div>
-    <div class="stage" id="stage" aria-label="Hình chóp S.ABCD xoay được">
-      <canvas id="pyr" role="img" aria-label="Hình chóp tứ giác đều S.ABCD"></canvas>
-      <div id="labels" aria-hidden="true"></div>
-      <div class="cap"><span class="vi">Kéo để xoay · hình chóp S.ABCD, mặt cắt (SAC)</span><span class="en">Drag to rotate · pyramid S.ABCD, section (SAC)</span></div>
     </div>
   </div>
+  <p class="cap"><span class="vi">Kéo để xoay · hình chóp S.ABCD tự dựng như trong geo3d</span><span class="en">Drag to rotate · pyramid S.ABCD builds itself, geo3d-style</span></p>
+  <a class="scroll-cue" href="#du-an" aria-label="Cuộn xuống"><i></i></a>
 </header>
 
 <section class="figs band" aria-label="Tóm tắt">
@@ -355,115 +400,211 @@ footer{background:var(--deep);color:#7f91b5;font-size:13px;padding:0 max(5vw,16p
   document.getElementById('l-vi').onclick = () => setLang('vi');
   document.getElementById('l-en').onclick = () => setLang('en');
 
-  // Hình chóp S.ABCD dựng bằng Three.js
-  const stage = document.getElementById('stage');
-  const cv = document.getElementById('pyr');
+  // ===== Cảnh 3D phần đầu trang =====
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.getElementById('top');
+  const cv = document.getElementById('scene');
   const lab = document.getElementById('labels');
   if (window.THREE) {
     const T = THREE;
     const renderer = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     const scene = new T.Scene();
-    const cam = new T.PerspectiveCamera(32, 1, 0.1, 100);
-    cam.position.set(0, 0.55, 7.2);
-    cam.lookAt(0, 0.55, 0);
-    const g = new T.Group();
-    g.rotation.x = 0.38;
-    scene.add(g);
+    scene.fog = new T.Fog(0x0b1220, 8, 26);
+    const cam = new T.PerspectiveCamera(38, 1, 0.1, 100);
+    const camBase = new T.Vector3(0, 0.9, 9);
 
-    const P = {S:[0,1.6,0],A:[-1,0,1],B:[1,0,1],C:[1,0,-1],D:[-1,0,-1],O:[0,0,0]};
-    const V = {};
-    for (const k in P) V[k] = new T.Vector3(...P[k]);
+    // sàn lưới trôi về phía người xem
+    const grid = new T.GridHelper(60, 60, 0x3b82f6, 0x1d3a75);
+    grid.material.transparent = true; grid.material.opacity = .35;
+    grid.position.y = -1.6;
+    scene.add(grid);
 
-    // mặt bên và đáy mờ
-    const faces = [['S','A','B'],['S','B','C'],['S','C','D'],['S','D','A'],['A','B','C'],['A','C','D']];
-    const fg = new T.BufferGeometry().setFromPoints(faces.flat().map(k => V[k]));
-    fg.computeVertexNormals();
-    g.add(new T.Mesh(fg, new T.MeshBasicMaterial({color:0x9db8ff, transparent:true, opacity:.07, side:T.DoubleSide, depthWrite:false})));
+    // bụi sao
+    const N = 500, sp = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) { sp[i*3] = (Math.random()-.5)*40; sp[i*3+1] = Math.random()*14 - 1; sp[i*3+2] = -Math.random()*24 + 4 }
+    const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(sp, 3));
+    const stars = new T.Points(sg, new T.PointsMaterial({color: 0x9fc0ff, size: .05, transparent: true, opacity: .8}));
+    scene.add(stars);
 
-    // mặt cắt (SAC)
-    const sg = new T.BufferGeometry().setFromPoints([V.S, V.A, V.C]);
-    g.add(new T.Mesh(sg, new T.MeshBasicMaterial({color:0x3b82f6, transparent:true, opacity:.38, side:T.DoubleSide, depthWrite:false})));
+    // các khối hình học nhỏ lơ lửng
+    const solids = [];
+    const shapes = [new T.BoxGeometry(.9,.9,.9), new T.OctahedronGeometry(.65), new T.TetrahedronGeometry(.7), new T.CylinderGeometry(.5,.5,1,6), new T.IcosahedronGeometry(.6), new T.ConeGeometry(.55,1,4), new T.DodecahedronGeometry(.55)];
+    const spots = [[-5.5,3.2,-4],[-2.8,-0.6,-7],[6.5,3.6,-6],[-7.5,0.6,-9],[3.2,4.4,-10],[8.5,-0.4,-8],[-4.2,4.8,-12]];
+    shapes.forEach((g, i) => {
+      const m = new T.LineSegments(new T.EdgesGeometry(g), new T.LineBasicMaterial({color: i % 3 === 1 ? 0xffc531 : 0x6ea2ff, transparent: true, opacity: .55}));
+      m.position.set(...spots[i]);
+      m.userData = {base: m.position.clone(), sp: .2 + Math.random()*.4, ph: Math.random()*6};
+      scene.add(m); solids.push(m);
+    });
 
-    const mk = (a, b, color, dashed) => {
-      const geo = new T.BufferGeometry().setFromPoints([V[a], V[b]]);
-      const mat = dashed
-        ? new T.LineDashedMaterial({color, dashSize:.09, gapSize:.07, transparent:true, opacity:.9})
-        : new T.LineBasicMaterial({color});
-      const l = new T.Line(geo, mat);
-      if (dashed) l.computeLineDistances();
-      g.add(l);
-      return l;
+    // hình chóp S.ABCD
+    const g = new T.Group(); scene.add(g);
+    const P = {S:[0,1.9,0],A:[-1.2,0,1.2],B:[1.2,0,1.2],C:[1.2,0,-1.2],D:[-1.2,0,-1.2],O:[0,0,0]};
+    const V = {}; for (const k in P) V[k] = new T.Vector3(...P[k]);
+    const sec = new T.Mesh(new T.BufferGeometry().setFromPoints([V.S, V.A, V.C]), new T.MeshBasicMaterial({color:0x3b82f6, transparent:true, opacity:0, side:T.DoubleSide, depthWrite:false}));
+    g.add(sec);
+    const faces = new T.Mesh(new T.BufferGeometry().setFromPoints([['S','A','B'],['S','B','C'],['S','C','D'],['S','D','A']].flat().map(k => V[k])), new T.MeshBasicMaterial({color:0x9db8ff, transparent:true, opacity:0, side:T.DoubleSide, depthWrite:false}));
+    g.add(faces);
+    const mkLine = (color, dashed, glow) => {
+      const geo = new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]);
+      const mat = dashed ? new T.LineDashedMaterial({color, dashSize:.1, gapSize:.08, transparent:true}) : new T.LineBasicMaterial({color, transparent:true, opacity: glow ? .35 : 1});
+      const l = new T.Line(geo, mat); if (glow) l.scale.setScalar(1.004); g.add(l); return l;
     };
-    // cạnh: mỗi cạnh có bản liền và bản đứt, đổi theo góc nhìn
-    const edges = [['A','B'],['B','C'],['C','D'],['D','A'],['S','A'],['S','B'],['S','C'],['S','D']]
-      .map(([a,b]) => ({a, b, solid: mk(a,b,0xe8eefb,false), dash: mk(a,b,0x7f93bd,true)}));
-    mk('S','O',0xffc531,true);
-    mk('A','C',0x8fb3f5,true);
-    mk('B','D',0x8fb3f5,true);
-
-    // điểm
-    const dotG = new T.SphereGeometry(.045, 16, 12);
+    const setSeg = (l, a, b, t) => {
+      const p = l.geometry.attributes.position;
+      p.setXYZ(0, a.x, a.y, a.z);
+      p.setXYZ(1, a.x + (b.x-a.x)*t, a.y + (b.y-a.y)*t, a.z + (b.z-a.z)*t);
+      p.needsUpdate = true; l.geometry.computeBoundingSphere();
+      if (l.material.isLineDashedMaterial) l.computeLineDistances();
+    };
+    // thứ tự dựng: đáy, rồi cạnh bên, rồi đường cao và đường chéo
+    const order = [['A','B'],['B','C'],['C','D'],['D','A'],['S','A'],['S','B'],['S','C'],['S','D']];
+    const edges = order.map(([a,b], i) => ({a, b, at: .25 + i*.22, solid: mkLine(0xe8eefb), dash: mkLine(0x7f93bd, true)}));
+    const extra = [['S','O',0xffc531,2.25],['A','C',0x8fb3f5,2.45],['B','D',0x8fb3f5,2.6]].map(([a,b,c,at]) => ({a, b, at, l: mkLine(c, true)}));
+    const dots = {};
+    const dotG = new T.SphereGeometry(.055, 16, 12);
     for (const k in V) {
       const d = new T.Mesh(dotG, new T.MeshBasicMaterial({color: k === 'O' ? 0xffc531 : 0xffffff}));
-      d.position.copy(V[k]); g.add(d);
+      d.position.copy(V[k]); d.scale.setScalar(0); g.add(d); dots[k] = d;
     }
+    const appear = {S:1.15, A:.1, B:.3, C:.5, D:.7, O:2.3};
     const tags = {};
-    for (const k in V) {
-      const el = document.createElement('b');
-      el.textContent = k;
-      if (k === 'O') el.className = 'o';
-      lab.appendChild(el); tags[k] = el;
-    }
+    for (const k in V) { const el = document.createElement('b'); el.textContent = k; if (k === 'O') el.className = 'o'; lab.appendChild(el); tags[k] = el }
 
+    let wide = true;
     const size = () => {
-      const w = stage.clientWidth, h = stage.clientHeight;
+      const w = hero.clientWidth, h = hero.clientHeight;
       renderer.setSize(w, h, false);
       cam.aspect = w / h; cam.updateProjectionMatrix();
+      wide = w > 860;
+      if (wide) { g.position.set(2.75, .05, 0); g.scale.setScalar(.8) }
+      else { g.position.set(0, -2.15, 0); g.scale.setScalar(.55) }
     };
-    const ro = new ResizeObserver(size); ro.observe(stage); size();
+    new ResizeObserver(size).observe(hero); size();
 
+    // tương tác: kéo để xoay, chuột tạo thị sai
+    let drag = null, spin = 0, mx = 0, my = 0, rx = .42, ry = .7;
+    hero.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; drag = [e.clientX, e.clientY]; hero.classList.add('drag') });
+    addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
+      if (!drag) return;
+      ry += (e.clientX - drag[0]) * .01; spin = (e.clientX - drag[0]) * .01;
+      rx = Math.max(-.1, Math.min(1.1, rx + (e.clientY - drag[1]) * .006));
+      drag = [e.clientX, e.clientY];
+    });
+    const end = () => { drag = null; hero.classList.remove('drag') };
+    addEventListener('pointerup', end); addEventListener('pointercancel', end);
+
+    const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - (1 - t) ** 3;
     const tmp = new T.Vector3(), camLocal = new T.Vector3();
-    const frame = () => {
+    let t0 = null, last = 0, onScreen = true;
+    new IntersectionObserver(es => { onScreen = es[0].isIntersecting }).observe(hero);
+
+    const frame = now => {
+      requestAnimationFrame(frame);
+      if (!onScreen || document.hidden) { last = now; return }
+      if (t0 === null) t0 = now;
+      const t = still ? 99 : (now - t0) / 1000;
+      const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+      const scrollP = wide ? Math.min(1, scrollY / Math.max(1, hero.clientHeight)) : 0;
+
+      // dựng hình
+      for (const e of edges) { const k = ease((t - e.at) / .35); setSeg(e.solid, V[e.a], V[e.b], k); setSeg(e.dash, V[e.a], V[e.b], k) }
+      for (const e of extra) setSeg(e.l, V[e.a], V[e.b], ease((t - e.at) / .4));
+      for (const k in dots) { const s = ease((t - appear[k]) / .3); dots[k].scale.setScalar(s); tags[k].style.setProperty('--o', s); tags[k].style.setProperty('--s', .6 + .4*s) }
+      sec.material.opacity = .4 * ease((t - 2.8) / .6) * (1 + .15*Math.sin(t*2));
+      faces.material.opacity = .06 * ease((t - 2.2) / .6);
+
+      // xoay
+      if (!drag) { spin *= .94; if (!still) ry += dt * .25 + spin * .2 }
+      g.rotation.set(rx + scrollP * .5, ry + scrollP * 1.6, 0);
+
+      // nét khuất
       g.updateMatrixWorld();
-      // đỉnh đáy xa camera nhất: các cạnh đi qua nó là nét khuất
       camLocal.copy(cam.position); g.worldToLocal(camLocal);
       const far = ['A','B','C','D'].reduce((m,k) => V[k].distanceTo(camLocal) > V[m].distanceTo(camLocal) ? k : m, 'A');
-      for (const e of edges) {
-        const hid = e.a === far || e.b === far;
-        e.solid.visible = !hid; e.dash.visible = hid;
+      for (const e of edges) { const hid = e.a === far || e.b === far; e.solid.visible = !hid; e.dash.visible = hid }
+
+      // nền
+      if (!still) {
+        grid.position.z = (t * .6) % 1;
+        stars.rotation.y = t * .01;
+        for (const m of solids) {
+          m.rotation.x += dt * m.userData.sp; m.rotation.y += dt * m.userData.sp * .8;
+          m.position.y = m.userData.base.y + Math.sin(t * .6 + m.userData.ph) * .25;
+        }
       }
+      cam.position.set(camBase.x + mx * .9, camBase.y - my * .5 + scrollP * 1.2, camBase.z + scrollP * 3);
+      cam.lookAt(wide ? .9 : 0, wide ? .55 : 0, 0);
       renderer.render(scene, cam);
-      const w = stage.clientWidth, h = stage.clientHeight;
+
+      // nhãn đỉnh
+      const w = hero.clientWidth, h = hero.clientHeight;
       for (const k in V) {
         tmp.copy(V[k]);
-        if (k !== 'O' && k !== 'S') tmp.add(new T.Vector3(V[k].x, 0, V[k].z).multiplyScalar(.16));
-        if (k === 'S') tmp.y += .2;
-        if (k === 'O') tmp.z += .22;
+        if (k === 'S') tmp.y += .28; else if (k === 'O') tmp.z += .28; else tmp.add(new T.Vector3(V[k].x, 0, V[k].z).multiplyScalar(.15));
         tmp.applyMatrix4(g.matrixWorld).project(cam);
         tags[k].style.left = ((tmp.x + 1) / 2 * w) + 'px';
         tags[k].style.top = ((1 - tmp.y) / 2 * h) + 'px';
       }
     };
-
-    let drag = null, last = 0;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const tick = t => {
-      if (!drag && !still && last) g.rotation.y += (t - last) * 0.00025;
-      last = t; frame(); requestAnimationFrame(tick);
-    };
-    g.rotation.y = 0.6;
-    stage.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing' });
-    stage.addEventListener('pointermove', e => {
-      if (!drag) return;
-      g.rotation.y += (e.clientX - drag[0]) * 0.01;
-      g.rotation.x = Math.max(-0.2, Math.min(1.1, g.rotation.x + (e.clientY - drag[1]) * 0.008));
-      drag = [e.clientX, e.clientY];
-    });
-    const end = () => { drag = null; stage.style.cursor = '' };
-    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
-    requestAnimationFrame(tick);
+    requestAnimationFrame(frame);
   }
+
+  // ===== Hiện dần khi cuộn =====
+  const rvSel = '.band h2, .lead, .hero-card, .card, .awards li, .tl > div, .skills li, .fig, .clist';
+  const rvIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target) } }), {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll(rvSel).forEach((el, i) => {
+    if (el.closest('.hero')) return;
+    el.classList.add('rv');
+    const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+    el.style.transitionDelay = Math.min(sib, 6) * 70 + 'ms';
+    rvIO.observe(el);
+  });
+
+  // ===== Số đếm lên =====
+  const cntIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cntIO.unobserve(e.target);
+    const el = e.target, raw = el.dataset.v, target = parseFloat(raw.replace('.', '').replace(',', '.'));
+    const dec = raw.includes(',') ? 1 : 0, sep = raw.includes('.');
+    if (still) return;
+    const t1 = performance.now();
+    const step = n => {
+      const k = Math.min(1, (n - t1) / 1400), v = target * (1 - (1 - k) ** 3);
+      let s = v.toFixed(dec).replace('.', ',');
+      if (sep) s = Math.round(v).toLocaleString('vi-VN');
+      el.textContent = s + (el.dataset.suf || '');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), {threshold: .6});
+  document.querySelectorAll('.fig b').forEach(b => {
+    const m = b.textContent.match(/^([\d.,]+)(.*)$/); if (!m) return;
+    b.dataset.v = m[1]; b.dataset.suf = m[2]; cntIO.observe(b);
+  });
+
+  // ===== Thẻ nghiêng 3D =====
+  if (matchMedia('(hover: hover)').matches && !still) {
+    document.querySelectorAll('.card, .hero-card').forEach(c => {
+      c.classList.add('tilt');
+      const amt = c.classList.contains('hero-card') ? 3 : 8;
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.transform = `perspective(900px) rotateX(${(.5 - y) * amt}deg) rotateY(${(x - .5) * amt}deg) translateZ(0)`;
+        c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+      });
+      c.addEventListener('pointerleave', () => { c.style.transform = '' });
+    });
+  }
+
+  // ===== Đèn rọi phần liên hệ =====
+  const ct = document.getElementById('lien-he');
+  ct.addEventListener('pointermove', e => {
+    const r = ct.getBoundingClientRect();
+    ct.style.setProperty('--cx', (e.clientX - r.left) + 'px'); ct.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+  });
 }
 </script>
 </body>
