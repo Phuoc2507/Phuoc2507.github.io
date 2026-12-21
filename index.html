@@ -16,6 +16,7 @@
 <style>
 :root{color-scheme:dark;--bg:#070b14;--panel:#0d1424;--panel2:#111a2e;--line:#1c2a45;--ink:#e8eefb;--mute:#93a4c3;--blue:#3b82f6;--sky:#7fb0ff;--orange:#f97316;--gold:#ffc531}
 *{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html[lang=en] .vi,html[lang=vi] .en{display:none!important}
@@ -35,12 +36,10 @@ figure{margin:0}
 .sec-head .lead{margin:0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 
-/* hạt nhiễu phủ toàn trang */
-body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--orange));z-index:60}
 
 /* thanh điều hướng dạng viên thuốc kính */
-nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;width:min(1200px,calc(100% - 2*max(5vw,16px)));display:flex;align-items:center;gap:18px;padding:8px 8px 8px 18px;border:1px solid #ffffff1a;border-radius:99px;background:#0b1220b3;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;width:min(1200px,calc(100% - 2*max(5vw,16px)));display:flex;align-items:center;gap:18px;padding:8px 8px 8px 18px;border:1px solid #ffffff1a;border-radius:99px;background:#0b1220e0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 nav .me{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;margin-right:auto;white-space:nowrap}
 nav .me img{width:30px;height:30px;border-radius:50%;object-fit:cover}
 nav .links{display:flex;gap:4px;font-size:14px}
@@ -63,12 +62,12 @@ nav .links a:hover,nav .links a.on{color:var(--ink);background:#ffffff12}
 .hero.drag{cursor:grabbing}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#labels b{position:absolute;font:800 21px "Be Vietnam Pro",sans-serif;color:#fff;transform:translate(-50%,-50%) scale(var(--s,1));opacity:var(--o,1);text-shadow:0 0 12px #3b82f6,0 1px 4px #0b1220}
+#labels b{position:absolute;left:0;top:0;will-change:translate,transform;font:800 21px "Be Vietnam Pro",sans-serif;color:#fff;transform:translate(-50%,-50%) scale(var(--s,1));opacity:var(--o,1);text-shadow:0 0 12px #3b82f6,0 1px 4px #0b1220}
 #labels b.o{color:var(--gold);font-size:17px;text-shadow:0 0 10px #b37800}
 .hero-in{position:relative;width:100%;pointer-events:none;padding-top:clamp(110px,14vw,150px)}
 .hero-in a,.hero-in .chip{pointer-events:auto}
 .hero-text{max-width:640px}
-.chip{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:#cfe0ff;border:1px solid #ffffff1f;border-radius:99px;padding:6px 14px 6px 6px;margin-bottom:26px;background:#0b1220a6;backdrop-filter:blur(8px)}
+.chip{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:#cfe0ff;border:1px solid #ffffff1f;border-radius:99px;padding:6px 14px 6px 6px;margin-bottom:26px;background:#0b1220d9}
 .chip img{width:30px;height:30px;border-radius:50%;object-fit:cover}
 .chip i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e33;animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 8px #22c55e00}}
@@ -88,7 +87,7 @@ html.js .hero h1 .c{opacity:0;transform:translateY(.5em) rotate(6deg);filter:blu
 
 /* ===== băng chữ chạy ===== */
 .marquee{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;padding:18px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee .track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.marquee .track{display:flex;width:max-content;animation:slide 38s linear infinite;will-change:transform}
 .marquee:hover .track{animation-play-state:paused}
 .marquee span{display:flex;align-items:center;gap:14px;padding-right:44px;font-weight:700;font-size:clamp(17px,2vw,22px);color:#c3d1ec;white-space:nowrap}
 .marquee span::after{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--blue)}
@@ -102,7 +101,7 @@ html.js .hero h1 .c{opacity:0;transform:translateY(.5em) rotate(6deg);filter:blu
 .tile.photo{grid-row:span 2;padding:0;background:#1d232c}
 .tile.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .tile.photo:hover img{transform:scale(1.04)}
-.tile.photo figcaption{position:absolute;left:14px;right:14px;bottom:14px;padding:12px 14px;border-radius:16px;background:#070b14b3;backdrop-filter:blur(10px);font-size:14px}
+.tile.photo figcaption{position:absolute;left:14px;right:14px;bottom:14px;padding:12px 14px;border-radius:16px;background:#070b14d9;font-size:14px}
 .tile.photo figcaption b{display:block;font-size:16px}
 .tile.intro{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(140deg,#13254d,var(--panel) 60%)}
 .tile.intro p{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:#d6e0f3;margin:0}
@@ -516,6 +515,7 @@ html.js .rv.in{opacity:1;transform:none}
 </section>
 <footer><div class="wrap"><span>© 2026 Nguyễn Hữu Phước</span><span class="vi">Hình 3D chạy bằng Three.js.</span><span class="en">3D powered by Three.js.</span></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 {
   const root = document.documentElement;
@@ -547,7 +547,7 @@ html.js .rv.in{opacity:1;transform:none}
   if (window.THREE) {
     const T = THREE;
     const renderer = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 860 ? 1.25 : 1.5));
     const scene = new T.Scene();
     scene.fog = new T.Fog(0x0b1220, 8, 26);
     const cam = new T.PerspectiveCamera(38, 1, 0.1, 100);
@@ -685,8 +685,7 @@ html.js .rv.in{opacity:1;transform:none}
         tmp.copy(V[k]);
         if (k === 'S') tmp.y += .28; else if (k === 'O') tmp.z += .28; else tmp.add(new T.Vector3(V[k].x, 0, V[k].z).multiplyScalar(.15));
         tmp.applyMatrix4(g.matrixWorld).project(cam);
-        tags[k].style.left = ((tmp.x + 1) / 2 * w) + 'px';
-        tags[k].style.top = ((1 - tmp.y) / 2 * h) + 'px';
+        tags[k].style.translate = ((tmp.x + 1) / 2 * w) + 'px ' + ((1 - tmp.y) / 2 * h) + 'px';
       }
     };
     requestAnimationFrame(frame);
@@ -719,13 +718,27 @@ html.js .rv.in{opacity:1;transform:none}
   const prog = document.getElementById('progress');
   const navA = [...document.querySelectorAll('nav .links a')];
   const secs = navA.map(a => document.querySelector(a.getAttribute('href')));
+  let tops = [], maxS = 1, ticking = false;
+  const measure = () => { tops = secs.map(x => x ? x.getBoundingClientRect().top + scrollY : 1e9); maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight) };
   const onScroll = () => {
-    const h = document.documentElement.scrollHeight - innerHeight;
-    prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
-    let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i });
+    ticking = false;
+    const y = scrollY;
+    prog.style.transform = `scaleX(${y / maxS})`;
+    let cur = -1; tops.forEach((t, i) => { if (t - innerHeight * .4 < y) cur = i });
     navA.forEach((a, i) => a.classList.toggle('on', i === cur));
   };
-  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll) } }, {passive: true});
+  addEventListener('resize', () => { measure(); onScroll() });
+  addEventListener('load', () => { measure(); onScroll() });
+  measure(); onScroll();
+  new ResizeObserver(measure).observe(document.body);
+
+  // ===== Cuộn mượt (Lenis) cho chuột, bỏ qua màn cảm ứng và chế độ giảm chuyển động =====
+  if (window.Lenis && !still && matchMedia('(pointer: fine)').matches) {
+    const lenis = new Lenis({lerp: .1, wheelMultiplier: 1, anchors: {offset: -84}});
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf) };
+    requestAnimationFrame(raf);
+  }
 
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !still;
   if (fine) {
