@@ -95,7 +95,7 @@ html.js .hero h1 .c{opacity:0;transform:translateY(.5em) rotate(6deg);filter:blu
 .sky i{position:absolute;width:56px;height:56px;border:1.5px solid #6ea2ff8c;transform-style:preserve-3d;animation:spin 18s linear infinite}
 .sky .s1{left:6%;top:18%}.sky .s2{left:44%;top:10%;border-color:#ffc5318c;width:44px;height:44px;border-radius:8px;animation-duration:22s}.sky .s3{left:84%;top:14%;width:70px;height:70px;clip-path:polygon(50% 0,100% 100%,0 100%);border:0;background:linear-gradient(#6ea2ff40,transparent)}.sky .s4{left:2%;top:58%;width:48px;height:48px;border-radius:50%;animation-duration:26s}.sky .s5{left:58%;top:70%;width:40px;height:40px;transform:rotate(45deg);animation-duration:30s}
 @keyframes spin{to{transform:rotate3d(1,1,0,360deg)}}
-#seq{position:absolute;left:0;top:0;width:260px;height:auto;aspect-ratio:1;pointer-events:none;z-index:2}
+#fly{position:fixed;left:0;top:0;transform-origin:50% 50%;pointer-events:none;z-index:35;will-change:transform}
 .me-cut{z-index:1}
 
 @media (prefers-reduced-motion:reduce){.floor,.sky i{animation:none}}
@@ -265,6 +265,7 @@ html.js .me-cut{opacity:0;transform:translateY(30px);animation:inup 1.2s cubic-b
 @media(max-width:860px){.alist li.withpic{grid-template-columns:minmax(0,1fr)}.alist li.withpic img{width:100%;max-width:360px;margin-top:10px}}
 
 /* ===== liên hệ ===== */
+#shape-slot{height:clamp(240px,30vw,400px);margin:10px auto 0;max-width:640px}
 .contact{position:relative;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 110%,#1b3a80,var(--bg) 60%)}
 .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--cx,50%) var(--cy,40%),#3b82f62e,transparent 60%);pointer-events:none}
 .contact .wrap{position:relative}
@@ -298,6 +299,7 @@ html.js .rv.in{opacity:1;transform:none}
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
+<canvas id="fly" aria-hidden="true"></canvas>
 <div id="cur" aria-hidden="true"></div>
 
 <nav aria-label="Điều hướng">
@@ -317,7 +319,6 @@ html.js .rv.in{opacity:1;transform:none}
 <header class="hero" id="top">
   <div class="me-glow" aria-hidden="true"></div>
   <div class="sky" aria-hidden="true"><div class="floor"></div><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></div>
-  <canvas id="seq" width="512" height="512" role="img" aria-label="Hình chóp S.ABCD tự dựng và xoay"></canvas>
   <img class="me-cut" src="img/phuoc-cut.webp" alt="Nguyễn Hữu Phước" width="620" height="1100" fetchpriority="high">
   <div class="hero-in band">
     <div class="wrap">
@@ -526,9 +527,10 @@ html.js .rv.in{opacity:1;transform:none}
       <a class="btn main mag" href="https://github.com/Phuoc2507">GitHub <span class="ar">↗</span></a>
       <a class="btn mag" href="https://geo3d.io.vn">geo3d.io.vn <span class="ar">↗</span></a>
     </div>
+    <div id="shape-slot" aria-hidden="true"></div>
   </div>
 </section>
-<footer><div class="wrap"><span>© 2026 Nguyễn Hữu Phước</span><span class="vi">Hình 3D chạy bằng Three.js.</span><span class="en">3D powered by Three.js.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Nguyễn Hữu Phước</span><span class="vi">Hình 3D vẽ bằng Canvas.</span><span class="en">3D drawn with Canvas.</span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 {
@@ -553,91 +555,152 @@ html.js .rv.in{opacity:1;transform:none}
     el.setAttribute('aria-label', el.textContent);
   });
 
-  // ===== Hình chóp vẽ bằng Canvas 2D: vài đường thẳng nên rất nhẹ, xoay mượt 60 khung/giây, nét ở mọi màn hình =====
+  // ===== Hình đồng hành: chóp trên tay → đi theo người xem ở góc dưới, đổi dạng Toán/Hoá/Lý, to dần → dừng dưới chữ ở cuối trang =====
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.getElementById('top');
-  const cv = document.getElementById('seq'), cx = cv.getContext('2d');
-  const P = {S:[0,1.9,0], A:[-1.2,0,1.2], B:[1.2,0,1.2], C:[1.2,0,-1.2], D:[-1.2,0,-1.2], O:[0,0,0]};
-  const order = [['A','B'],['B','C'],['C','D'],['D','A'],['S','A'],['S','B'],['S','C'],['S','D']];
-  const edgeAt = order.map((_, i) => .25 + i * .22);
-  const extra = [['S','O','#ffc531',2.25],['A','C','#8fb3f5',2.45],['B','D','#8fb3f5',2.6]];
-  const appear = {S:1.15, A:.1, B:.3, C:.5, D:.7, O:2.3};
-  const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - (1 - t) ** 3;
-  let W = 512, K = 1, FS = 24;
   const me = document.querySelector('.me-cut');
-  const place = () => {
-    const r = me.getBoundingClientRect(), h = hero.getBoundingClientRect();
-    if (!r.width) return;
-    const S = Math.round(r.width * .62), hx = r.left - h.left + r.width * .66, hy = r.top - h.top + r.height * .47;
-    cv.style.width = S + 'px'; cv.style.left = Math.round(hx - S * .5) + 'px'; cv.style.top = Math.round(hy - S * .9) + 'px';
+  const slot = document.getElementById('shape-slot');
+  const cv = document.getElementById('fly'), cx = cv.getContext('2d');
+  const BOX = 560; // kích thước vẽ bên trong (CSS px); vị trí và độ lớn đổi bằng transform cho nhẹ
+  const DPR = Math.min(2, devicePixelRatio || 1);
+  cv.width = cv.height = BOX * DPR; cv.style.width = cv.style.height = BOX + 'px';
+  const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - (1 - t) ** 3;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const norm = v => { const l = Math.hypot(...v); return v.map(x => x / l) };
+
+  // --- các hình (toạ độ cục bộ, tâm khoảng (0, .95, 0)) ---
+  const pyr = {name:'pyr', v:{S:[0,1.9,0],A:[-1.2,0,1.2],B:[1.2,0,1.2],C:[1.2,0,-1.2],D:[-1.2,0,-1.2],O:[0,0,0]},
+    e:[['A','B'],['B','C'],['C','D'],['D','A'],['S','A'],['S','B'],['S','C'],['S','D']],
+    x:[['S','O','#ffc531'],['A','C','#8fb3f5'],['B','D','#8fb3f5']], hide:['A','B','C','D'], sec:['S','A','C'], labels:true};
+  const h = .95, cube = {name:'cube', v:{A:[-h,0,h],B:[h,0,h],C:[h,0,-h],D:[-h,0,-h],"A'":[-h,1.9,h],"B'":[h,1.9,h],"C'":[h,1.9,-h],"D'":[-h,1.9,-h]},
+    e:[['A','B'],['B','C'],['C','D'],['D','A'],["A'","B'"],["B'","C'"],["C'","D'"],["D'","A'"],['A',"A'"],['B',"B'"],['C',"C'"],['D',"D'"]],
+    x:[['A',"C'",'#ffc531']], hide:['A','B','C','D',"A'","B'","C'","D'"]};
+  const C0 = [0,.95,0], td = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(norm);
+  const ch4 = {name:'ch4', v:{C:C0, H1:td[0].map((x,i)=>C0[i]+x*1.15), H2:td[1].map((x,i)=>C0[i]+x*1.15), H3:td[2].map((x,i)=>C0[i]+x*1.15), H4:td[3].map((x,i)=>C0[i]+x*1.15)},
+    e:[['C','H1'],['C','H2'],['C','H3'],['C','H4']], balls:[['C',.36,'#94a3b8','#334155'],['H1',.22,'#ffffff','#9db8ff'],['H2',.22,'#ffffff','#9db8ff'],['H3',.22,'#ffffff','#9db8ff'],['H4',.22,'#ffffff','#9db8ff']], tag:'CH₄'};
+  // nguyên tử: 3 quỹ đạo nghiêng
+  const orbit = (ax, ay, n = 40) => { const pts = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; let p = [Math.cos(a) * 1.25, 0, Math.sin(a) * 1.25];
+    let y = p[1] * Math.cos(ax) - p[2] * Math.sin(ax), z = p[1] * Math.sin(ax) + p[2] * Math.cos(ax); p = [p[0], y, z];
+    const x2 = p[0] * Math.cos(ay) + p[2] * Math.sin(ay), z2 = -p[0] * Math.sin(ay) + p[2] * Math.cos(ay); pts.push([x2, p[1] + .95, z2]) } return pts };
+  const orbs = [orbit(1.2, 0), orbit(1.2, 2.09), orbit(1.2, 4.19)];
+  const atom = {name:'atom', v:{N:[0,.95,0]}, e:[], orbs, balls:[['N',.3,'#ffb347','#c2410c']], tag:'⚛'};
+  const SH = [pyr, cube, ch4, atom, pyr];
+
+  // --- lấy mẫu hạt để chuyển dạng ---
+  const NP = 150;
+  const segsOf = s => { const out = []; s.e.forEach(([a, b]) => out.push([s.v[a], s.v[b]])); (s.x || []).forEach(([a, b]) => out.push([s.v[a], s.v[b]]));
+    (s.orbs || []).forEach(o => o.forEach((p, i) => out.push([p, o[(i + 1) % o.length]]))); return out };
+  const sample = s => {
+    const segs = segsOf(s), L = segs.map(([a, b]) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2])), tot = L.reduce((x, y) => x + y, 0) || 1;
+    const pts = []; const nb = (s.balls || []).length * 8, ns = NP - nb;
+    segs.forEach(([a, b], i) => { const k = Math.max(1, Math.round(L[i] / tot * ns)); for (let j = 0; j < k && pts.length < ns; j++) { const t = (j + .5) / k; pts.push([lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]) } });
+    (s.balls || []).forEach(([k, r]) => { const c = s.v[k]; for (let j = 0; j < 8; j++) { const a = j / 8 * Math.PI * 2; pts.push([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r, c[2]]) } });
+    while (pts.length < NP) pts.push(pts[pts.length % Math.max(1, pts.length)] || [0, .95, 0]);
+    return pts.slice(0, NP);
   };
-  new ResizeObserver(place).observe(me); me.addEventListener('load', place); me.addEventListener('animationend', place); addEventListener('resize', place); place();
-  const fit = () => { const css = cv.clientWidth || 400; K = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = Math.round(css * K); W = css; FS = Math.max(15, css * .05) };
-  new ResizeObserver(fit).observe(cv); fit();
-  let bob = 0, ry = .7, rx = .42, spin = 0, drag = null, onScreen = true, t0 = null, last = 0, lastY = scrollY;
-  new IntersectionObserver(es => { onScreen = es[0].isIntersecting }).observe(hero);
+  const SP = SH.map(sample);
+
+  // --- trạng thái ---
+  let ry = .7, rx = .42, spin = 0, drag = null, t0 = null, last = 0, lastY = scrollY;
   hero.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; drag = [e.clientX, e.clientY]; hero.classList.add('drag') });
-  addEventListener('pointermove', e => {
-    if (!drag) return;
-    const dx = e.clientX - drag[0]; ry += dx * .01; spin = dx * .01;
-    rx = Math.max(.05, Math.min(1.1, rx + (e.clientY - drag[1]) * .006)); drag = [e.clientX, e.clientY];
-  });
+  addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag[0]; ry += dx * .01; spin = dx * .01; rx = clamp(rx + (e.clientY - drag[1]) * .006, .05, 1.1); drag = [e.clientX, e.clientY] });
   const end = () => { drag = null; hero.classList.remove('drag') };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
-  // chiếu phối cảnh: xoay quanh trục đứng rồi trục ngang, camera nhìn từ trước
+
+  // chiếu: xoay quanh trục đứng rồi trục ngang, phối cảnh nhẹ; khung vẽ BOX, hình chiếm ~60%
   const proj = ([x, y, z]) => {
     const c = Math.cos(ry), s = Math.sin(ry), x1 = x * c + z * s, z1 = -x * s + z * c;
-    const cp = Math.cos(rx), sp = Math.sin(rx), y2 = (y - .75) * cp - z1 * sp, z2 = (y - .75) * sp + z1 * cp;
-    const f = 7.2 / (7.2 - z2), sc = W * .2;
-    return [W / 2 + x1 * sc * f, W * .55 - y2 * sc * f + bob, z2];
+    const cp = Math.cos(rx), sp = Math.sin(rx), y0 = y - .95, y2 = y0 * cp - z1 * sp, z2 = y0 * sp + z1 * cp;
+    const f = 7.2 / (7.2 - z2), sc = BOX * .19;
+    return [BOX / 2 + x1 * sc * f, BOX / 2 - y2 * sc * f, z2, f];
   };
-  const line = (a, b, k, color, w, dash) => {
-    if (k <= 0) return;
-    cx.beginPath(); cx.setLineDash(dash || []); cx.strokeStyle = color; cx.lineWidth = w;
-    cx.moveTo(a[0], a[1]); cx.lineTo(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); cx.stroke();
-  };
+  const line = (a, b, k, color, w, dash) => { if (k <= 0) return; cx.beginPath(); cx.setLineDash(dash || []); cx.strokeStyle = color; cx.lineWidth = w; cx.moveTo(a[0], a[1]); cx.lineTo(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); cx.stroke() };
   const poly = (pts, fill) => { cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fillStyle = fill; cx.fill() };
-  const draw = t => {
-    cx.setTransform(K, 0, 0, K, 0, 0); cx.clearRect(0, 0, W, W);
-    const gl = ease((t - .1) / 1.2), gy = W * .8 + bob * .4;
-    if (gl > 0) { const g = cx.createRadialGradient(W / 2, gy, 0, W / 2, gy, W * .19); g.addColorStop(0, `rgba(96,165,250,${(.45 * gl).toFixed(3)})`); g.addColorStop(1, 'rgba(96,165,250,0)'); cx.fillStyle = g; cx.fillRect(0, 0, W, W) }
-    const q = {}; for (const k in P) q[k] = proj(P[k]);
-    const far = ['A','B','C','D'].reduce((m, k) => q[k][2] < q[m][2] ? k : m, 'A');
-    const fa = ease((t - 2.2) / .6), sa = ease((t - 2.8) / .6);
-    if (fa > 0) { cx.globalAlpha = fa; for (const [a, b] of [['A','B'],['B','C'],['C','D'],['D','A']]) poly([q.S, q[a], q[b]], 'rgba(157,184,255,.07)'); cx.globalAlpha = 1 }
-    if (sa > 0) poly([q.S, q.A, q.C], `rgba(59,130,246,${(.42 * sa).toFixed(3)})`);
-    const dw = Math.max(1, W / 420);
-    extra.forEach(([a, b, c, at]) => line(q[a], q[b], ease((t - at) / .4), c, dw * 1.2, [5 * dw, 4 * dw]));
-    order.forEach(([a, b], i) => {
-      const hid = a === far || b === far, k = ease((t - edgeAt[i]) / .35);
-      line(q[a], q[b], k, hid ? 'rgba(127,147,189,.9)' : '#e8eefb', hid ? dw * 1.2 : dw * 1.6, hid ? [6 * dw, 5 * dw] : null);
-    });
+  const ball = (p, r, c1, c2) => { const R = r * BOX * .19 * p[3]; const g = cx.createRadialGradient(p[0] - R * .35, p[1] - R * .35, R * .1, p[0], p[1], R); g.addColorStop(0, c1); g.addColorStop(1, c2); cx.fillStyle = g; cx.beginPath(); cx.arc(p[0], p[1], R, 0, 7); cx.fill() };
+
+  // vẽ một hình hoàn chỉnh; bt = tiến độ dựng (chỉ dùng cho chóp lúc mở trang), la = độ hiện nhãn
+  const drawShape = (s, al, bt, la, lw, time) => {
+    if (al <= 0) return;
+    cx.globalAlpha = al;
+    const q = {}; for (const k in s.v) q[k] = proj(s.v[k]);
+    const far = s.hide ? s.hide.reduce((m, k) => q[k][2] < q[m][2] ? k : m, s.hide[0]) : null;
+    if (s.sec) { const a = ease((bt - 2.8) / .6); if (a > 0) poly(s.sec.map(k => q[k]), `rgba(59,130,246,${(.42 * a * al).toFixed(3)})`) }
+    (s.x || []).forEach(([a, b, c], i) => line(q[a], q[b], ease((bt - 2.25 - i * .18) / .4), c, lw * 1.1, [5 * lw, 4 * lw]));
+    s.e.forEach(([a, b], i) => { const hid = far && (a === far || b === far); line(q[a], q[b], ease((bt - .25 - i * .22) / .35), hid ? 'rgba(127,147,189,.9)' : '#e8eefb', hid ? lw * 1.1 : lw * 1.6, hid ? [6 * lw, 5 * lw] : null) });
+    if (s.orbs) s.orbs.forEach((o, j) => { const pp = o.map(proj); cx.setLineDash([]); cx.beginPath(); pp.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.strokeStyle = 'rgba(143,179,245,.85)'; cx.lineWidth = lw * 1.3; cx.stroke();
+      const e = o[Math.floor(((time * (6 + j * 2)) + j * 13) % o.length)]; const pe = proj(e); ball(pe, .09, '#ffffff', '#3b82f6') });
     cx.setLineDash([]);
-    cx.font = `800 ${FS}px "Be Vietnam Pro", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-    for (const k in q) {
-      const o = ease((t - appear[k]) / .3); if (o <= 0) continue;
-      const p = q[k], isO = k === 'O';
-      cx.globalAlpha = o; cx.fillStyle = isO ? '#ffc531' : '#fff';
-      cx.beginPath(); cx.arc(p[0], p[1], (isO ? 3 : 4) * dw * (.6 + .4 * o), 0, 7); cx.fill();
-      let lx = p[0], ly = p[1];
-      if (k === 'S') ly -= FS * 1.1; else if (isO) { lx += FS * .8; ly += FS * .3 } else { const c = proj([0, P[k][1], 0]); const dx = p[0] - c[0], dy = p[1] - c[1], d = Math.hypot(dx, dy) || 1; lx += dx / d * FS * 1.1; ly += dy / d * FS * 1.1 }
-      cx.shadowColor = isO ? '#b37800' : '#3b82f6'; cx.shadowBlur = 10; cx.fillText(k, lx, ly); cx.shadowBlur = 0;
+    if (s.balls) [...s.balls].sort((a, b) => q[a[0]][2] - q[b[0]][2]).forEach(([k, r, c1, c2]) => ball(q[k], r, c1, c2));
+    if (!s.balls && !s.orbs) for (const k in q) { const o = s === pyr ? ease((bt - ({S:1.15,A:.1,B:.3,C:.5,D:.7,O:2.3})[k]) / .3) : 1; if (o <= 0) continue; cx.globalAlpha = al * o; cx.fillStyle = k === 'O' ? '#ffc531' : '#fff'; cx.beginPath(); cx.arc(q[k][0], q[k][1], (k === 'O' ? 3 : 4) * lw, 0, 7); cx.fill() }
+    if (la > 0 && s.labels !== undefined || (la > 0 && s.name === 'cube')) {
+      const FS = 13 * lw * 1.6; cx.font = `800 ${FS}px "Be Vietnam Pro", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      const ctr = proj([0, .95, 0]);
+      for (const k in q) { const isO = k === 'O'; const o = s === pyr ? ease((bt - ({S:1.15,A:.1,B:.3,C:.5,D:.7,O:2.3})[k]) / .3) : 1; if (o <= 0) continue;
+        let lx = q[k][0], ly = q[k][1]; if (k === 'S') ly -= FS * 1.1; else if (isO) { lx += FS * .8; ly += FS * .3 } else { const dx = lx - ctr[0], dy = ly - ctr[1], d = Math.hypot(dx, dy) || 1; lx += dx / d * FS * 1.05; ly += dy / d * FS * 1.05 }
+        cx.globalAlpha = al * la * o; cx.shadowColor = isO ? '#b37800' : '#3b82f6'; cx.shadowBlur = 8; cx.fillStyle = isO ? '#ffc531' : '#fff'; cx.fillText(k, lx, ly); cx.shadowBlur = 0 }
     }
     cx.globalAlpha = 1;
   };
+  const drawParticles = (A, B, m, al) => {
+    cx.globalAlpha = al; const e = m < .5 ? 4 * m ** 3 : 1 - (-2 * m + 2) ** 3 / 2;
+    for (let i = 0; i < NP; i++) {
+      const a = A[i], b = B[i], w = Math.sin(m * Math.PI) * .6, ph = i * 2.399;
+      const p = proj([lerp(a[0], b[0], e) + Math.cos(ph) * w, lerp(a[1], b[1], e) + Math.sin(ph * 1.3) * w * .7, lerp(a[2], b[2], e) + Math.sin(ph) * w]);
+      cx.fillStyle = i % 5 ? '#9fc0ff' : '#ffc531'; cx.beginPath(); cx.arc(p[0], p[1], 2.6, 0, 7); cx.fill();
+    }
+    cx.globalAlpha = 1;
+  };
+
+  // --- bố cục: mốc cuộn của từng mục và vị trí neo ---
+  const secIds = ['ve-minh', 'du-an', 'giai-thuong', 'lien-he'];
+  let anchors = [], heroH = 1, vw = innerWidth, vh = innerHeight;
+  const measureFly = () => { vw = innerWidth; vh = innerHeight; heroH = hero.offsetHeight; anchors = secIds.map(id => document.getElementById(id).getBoundingClientRect().top + scrollY) };
+  addEventListener('resize', measureFly); addEventListener('load', measureFly); new ResizeObserver(measureFly).observe(document.body); measureFly();
+
   const tick = now => {
     requestAnimationFrame(tick);
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
-    const dy = scrollY - lastY; lastY = scrollY;
-    if (!onScreen || document.hidden) return;
+    const y = scrollY, dy = y - lastY; lastY = y;
+    if (document.hidden) return;
     if (t0 === null) t0 = now;
-    const t = still ? 99 : (now - t0) / 1000;
-    if (!drag) { spin *= .94; if (!still) ry += dt * .25 + spin * .2 }
-    ry += dy * .004;
-    bob = still ? 0 : Math.sin(now / 900) * W * .015;
-    draw(t);
+    const t = (now - t0) / 1000, bt = still ? 99 : t;
+    if (!drag) { spin *= .94; if (!still) ry += dt * .3 + spin * .2 }
+    ry += dy * .003;
+    const small = vw < 860;
+
+    // 1) vị trí "trên tay" ở đầu trang (theo toạ độ thật của ảnh)
+    const r = me.getBoundingClientRect();
+    const handX = r.left + r.width * .67, handY = r.top + r.height * .47, handS = r.width * .36;
+    // 2) vị trí đi theo ở góc dưới, to dần theo độ sâu trang
+    const endY = anchors[3] - vh * .2, prog = clamp((y - heroH * .3) / Math.max(1, endY - heroH * .3), 0, 1);
+    const dockS = small ? lerp(90, 140, prog) : lerp(170, 300, prog);
+    const dockX = vw - dockS * (small ? .34 : .42) - (small ? 2 : 18), dockY = vh - dockS * (small ? .34 : .42) - (small ? 2 : 10);
+    // 3) chỗ dừng dưới chữ ở mục Liên hệ
+    const sr = slot.getBoundingClientRect(), slotS = Math.min(sr.height * 1.6, small ? vw * 1.05 : 640), slotX = sr.left + sr.width / 2, slotY = sr.top + sr.height / 2;
+    const a1 = ease(clamp(y / (heroH * .55), 0, 1));                  // rời tay → góc dưới
+    const a2 = ease(clamp((vh * .95 - sr.top) / (vh * .55), 0, 1));     // góc dưới → chỗ dừng
+    let X = lerp(handX, dockX, a1), Y = lerp(handY, dockY, a1), S = lerp(handS, dockS, a1);
+    X = lerp(X, slotX, a2); Y = lerp(Y, slotY, a2); S = lerp(S, slotS, a2);
+    cv.style.transform = `translate(${X - BOX / 2}px,${Y - BOX / 2}px) scale(${S / BOX})`;
+    cv.style.opacity = small ? 1 - .25 * a1 * (1 - a2) : 1;
+
+    // 4) hình nào: chuyển dạng ở khoảng 0.55 màn hình trước mỗi mục
+    const T = vh * .5; let i = 0, m = 0;
+    for (let k = 0; k < anchors.length; k++) { const st = anchors[k] - vh * .45; if (y >= st) { i = k + 1; m = 0 } else if (y >= st - T) { i = k; m = (y - (st - T)) / T; break } else break }
+    if (a2 > .5 && i < 4) { i = 4; m = 0 }
+    const lw = Math.max(1, BOX / S * .9);   // giữ nét mảnh đều khi thu nhỏ
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.clearRect(0, 0, BOX, BOX);
+    // quầng sáng
+    const glow = cx.createRadialGradient(BOX / 2, BOX / 2, 0, BOX / 2, BOX / 2, BOX * .42); glow.addColorStop(0, `rgba(59,130,246,${.22 + a1 * .08})`); glow.addColorStop(1, 'rgba(59,130,246,0)'); cx.fillStyle = glow; cx.fillRect(0, 0, BOX, BOX);
+    const la = ((1 - a1) + a2 * (i === 4 ? 1 : 0)) * clamp((S - 190) / 90, 0, 1);   // hình nhỏ thì ẩn nhãn cho gọn
+    if (m <= 0) drawShape(SH[i], 1, i === 0 ? bt : 99, la, lw, t);
+    else {
+      drawShape(SH[i], 1 - ease(m / .3), i === 0 ? bt : 99, la * (1 - m), lw, t);
+      drawParticles(SP[i], SP[Math.min(i + 1, 4)], m, Math.sin(Math.min(1, m) * Math.PI) * .95 + .05);
+      drawShape(SH[Math.min(i + 1, 4)], ease((m - .7) / .3), 99, 0, lw, t);
+    }
   };
-  if (document.fonts) document.fonts.ready.then(() => {});
   requestAnimationFrame(tick);
 
   // ===== Hiện dần khi cuộn =====
