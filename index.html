@@ -39,7 +39,7 @@ figure{margin:0}
 #progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--orange));z-index:60}
 
 /* thanh điều hướng dạng viên thuốc kính */
-nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;width:min(1200px,calc(100% - 2*max(5vw,16px)));display:flex;align-items:center;gap:18px;padding:8px 8px 8px 18px;border:1px solid #ffffff1a;border-radius:99px;background:#0b1220e0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:40;width:min(1200px,calc(100% - 2*max(5vw,16px)));display:flex;align-items:center;gap:18px;padding:8px 8px 8px 18px;border:1px solid #ffffff1a;border-radius:99px;background:#0b1220f0}
 nav .me{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;margin-right:auto;white-space:nowrap}
 nav .me img{width:30px;height:30px;border-radius:50%;object-fit:cover}
 nav .links{display:flex;gap:4px;font-size:14px}
@@ -547,7 +547,7 @@ html.js .rv.in{opacity:1;transform:none}
   if (window.THREE) {
     const T = THREE;
     const renderer = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 860 ? 1.25 : 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
     const scene = new T.Scene();
     scene.fog = new T.Fog(0x0b1220, 8, 26);
     const cam = new T.PerspectiveCamera(38, 1, 0.1, 100);
@@ -638,21 +638,29 @@ html.js .rv.in{opacity:1;transform:none}
 
     const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - (1 - t) ** 3;
     const tmp = new T.Vector3(), camLocal = new T.Vector3();
-    let t0 = null, last = 0, onScreen = true;
+    let t0 = null, last = 0, onScreen = true, built = false, lastScroll = 0, odd = false;
+    addEventListener('scroll', () => { lastScroll = performance.now() }, {passive: true});
+    const off = new T.Vector3();
     new IntersectionObserver(es => { onScreen = es[0].isIntersecting }).observe(hero);
 
     const frame = now => {
       requestAnimationFrame(frame);
-      if (!onScreen || document.hidden) { last = now; return }
+      if (!onScreen || document.hidden || scrollY > hero.clientHeight * .9) { last = now; return }
+      // đang cuộn: tạm dừng vẽ 3D để trang cuộn mượt; bình thường vẽ 30 khung/giây là đủ cho chuyển động chậm
+      if (now - lastScroll < 200) { last = now; return }
+      odd = !odd; if (built && odd) return;
       if (t0 === null) t0 = now;
       const t = still ? 99 : (now - t0) / 1000;
       const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
-      const scrollP = wide ? Math.min(1, scrollY / Math.max(1, hero.clientHeight)) : 0;
+      const scrollP = 0;
 
       // dựng hình
-      for (const e of edges) { const k = ease((t - e.at) / .35); setSeg(e.solid, V[e.a], V[e.b], k); setSeg(e.dash, V[e.a], V[e.b], k) }
-      for (const e of extra) setSeg(e.l, V[e.a], V[e.b], ease((t - e.at) / .4));
-      for (const k in dots) { const s = ease((t - appear[k]) / .3); dots[k].scale.setScalar(s); tags[k].style.setProperty('--o', s); tags[k].style.setProperty('--s', .6 + .4*s) }
+      if (!built) {
+        for (const e of edges) { const k = ease((t - e.at) / .35); setSeg(e.solid, V[e.a], V[e.b], k); setSeg(e.dash, V[e.a], V[e.b], k) }
+        for (const e of extra) setSeg(e.l, V[e.a], V[e.b], ease((t - e.at) / .4));
+        for (const k in dots) { const s = ease((t - appear[k]) / .3); dots[k].scale.setScalar(s); tags[k].style.setProperty('--o', s); tags[k].style.setProperty('--s', .6 + .4*s) }
+        if (t > 3.6) built = true;
+      }
       sec.material.opacity = .4 * ease((t - 2.8) / .6) * (1 + .15*Math.sin(t*2));
       faces.material.opacity = .06 * ease((t - 2.2) / .6);
 
@@ -683,7 +691,7 @@ html.js .rv.in{opacity:1;transform:none}
       const w = hero.clientWidth, h = hero.clientHeight;
       for (const k in V) {
         tmp.copy(V[k]);
-        if (k === 'S') tmp.y += .28; else if (k === 'O') tmp.z += .28; else tmp.add(new T.Vector3(V[k].x, 0, V[k].z).multiplyScalar(.15));
+        if (k === 'S') tmp.y += .28; else if (k === 'O') tmp.z += .28; else tmp.add(off.set(V[k].x * .15, 0, V[k].z * .15));
         tmp.applyMatrix4(g.matrixWorld).project(cam);
         tags[k].style.translate = ((tmp.x + 1) / 2 * w) + 'px ' + ((1 - tmp.y) / 2 * h) + 'px';
       }
