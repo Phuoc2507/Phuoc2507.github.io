@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Phước · geo3d founder</title>
-<meta name="description" content="Portfolio của Phước, sinh viên năm nhất ngành Robot và AI (HCM-UTE), người sáng lập geo3d: ứng dụng AI dựng hình học không gian 3D cho học sinh và giáo viên Việt Nam.">
-<meta property="og:title" content="Phước · geo3d founder">
+<title>Phước · Robot &amp; AI</title>
+<meta name="description" content="Portfolio của Phước, sinh viên năm nhất ngành Robot và AI (HCM-UTE): dự án AI, robot, nghiên cứu và geo3d.">
+<meta property="og:title" content="Phước · Robot &amp; AI">
 <meta property="og:description" content="Sinh viên Robot & AI, HCM-UTE. Người sáng lập geo3d.io.vn: gõ đề bài, AI dựng hình 3D xoay được.">
 <link rel="icon" href="geo3d-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,6 +118,42 @@ nav .links a{text-decoration:none;opacity:.8}nav .links a:hover{opacity:1}
 .contact .lead{color:#b8c6e3}
 .clist{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 footer{background:var(--deep);color:#7f91b5;font-size:13px;padding:0 max(5vw,16px) 28px}
+/* v2 */
+.hero-card{margin-top:32px;border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:20px;padding:clamp(20px,3vw,36px);background:var(--bg)}
+.hc-head{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:20px}
+.hc-head img{border-radius:14px}
+.hc-head h3{font-size:34px}
+.hc-head .btn{margin-left:auto}
+.btn.sm{min-height:44px;padding:0 16px}
+.meta{font-size:14px;color:var(--mute);font-weight:600;margin:0}
+.hc-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.ticks li::before{content:"";position:absolute;left:4px;top:17px;width:12px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;background:var(--bg)}
+.card h3{margin:6px 0 10px}
+.card p{font-size:15px}
+.card .more{margin-top:auto;padding-top:12px;font-weight:600;color:var(--blue);text-decoration:none}
+.bar2{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.bar2 i{display:block;height:10px;border-radius:5px;background:var(--blue)}
+.bar2.dim i{background:#f97316}
+.bar2 em{font-style:normal;font-weight:600;text-align:right}
+.awards{list-style:none;margin:0;padding:0}
+.awards li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.awards time{font-weight:600;color:var(--mute)}
+.awards b{display:block;font-size:17px}
+.awards span{color:var(--mute);font-size:15px}
+.awards .todo{color:var(--todo);margin-top:4px}
+.awards li.gold b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sun);margin-right:8px;vertical-align:1px}
+.skills{list-style:none;margin:20px 0 0;padding:0}
+.skills li{padding:12px 0;border-bottom:1px solid var(--line)}
+.skills b{display:block}
+.skills span{color:var(--mute);font-size:15px}
+.hero h1{font-size:clamp(40px,5.6vw,68px)}
+@media(max-width:860px){.hc-body{grid-template-columns:minmax(0,1fr)}.hc-head .btn{margin-left:0}}
 </style>
 </head>
 <body>
@@ -126,9 +162,9 @@ footer{background:var(--deep);color:#7f91b5;font-size:13px;padding:0 max(5vw,16p
   <div class="wrap">
     <a class="me" href="#top">Phước</a>
     <div class="links">
-      <a href="#geo3d">geo3d</a>
-      <a href="#ky-thuat"><span class="vi">Kỹ thuật</span><span class="en">Engineering</span></a>
-      <a href="#hanh-trinh"><span class="vi">Hành trình</span><span class="en">Journey</span></a>
+      <a href="#du-an"><span class="vi">Dự án</span><span class="en">Projects</span></a>
+      <a href="#giai-thuong"><span class="vi">Giải thưởng</span><span class="en">Awards</span></a>
+      <a href="#hoc-van"><span class="vi">Học vấn</span><span class="en">Education</span></a>
       <a href="#lien-he"><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
     </div>
     <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
@@ -141,17 +177,17 @@ footer{background:var(--deep);color:#7f91b5;font-size:13px;padding:0 max(5vw,16p
 <header class="hero band" id="top">
   <div class="wrap">
     <div>
-      <h1><span class="vi">Mình là Phước.<br>Mình làm <b>geo3d</b>.</span><span class="en">I'm Phước.<br>I build <b>geo3d</b>.</span></h1>
-      <p class="role vi">Sinh viên năm nhất ngành Robot và Trí tuệ nhân tạo, Trường ĐH Sư phạm Kỹ thuật TP.HCM. Mình dựng geo3d để học sinh gõ một đề hình học không gian là thấy ngay hình 3D xoay được, vẽ đúng, có lời giải.</p>
-      <p class="role en">First-year Robotics &amp; AI student at HCMC University of Technology and Education (HCM-UTE). I built geo3d so a student can type a Vietnamese solid-geometry problem and instantly get a correct, rotatable 3D figure with a worked solution.</p>
+      <h1><span class="vi">Mình là Phước.<br>Mình làm <b>AI</b> để giải bài toán thật.</span><span class="en">I'm Phước.<br>I build <b>AI</b> for real problems.</span></h1>
+      <p class="role vi">Sinh viên năm nhất ngành Robot và Trí tuệ nhân tạo, ĐH Sư phạm Kỹ thuật TP.HCM. Từ hồi cấp 3, mình hay tự viết công cụ cho chính những gì mình thấy khó: hình không gian khó hình dung, cây xanh khó đo, robot phải tự quyết định. Dự án lớn nhất đến giờ là geo3d.</p>
+      <p class="role en">First-year Robotics &amp; AI student at HCMC University of Technology and Education. Since high school I've built tools for things I found hard myself: solids you can't picture, trees you can't measure, robots that must decide on their own. My biggest project so far is geo3d.</p>
       <div class="prize">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc531" d="M7 3h10v3h3v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1A5 5 0 0 1 8.6 14 5 5 0 0 1 4 9V6h3V3Zm0 5H6v1a3 3 0 0 0 1.3 2.5A7 7 0 0 1 7 9.5V8Zm10 0v1.5a7 7 0 0 1-.3 2A3 3 0 0 0 18 9V8h-1Z"/></svg>
         <span class="vi"><b>Giải Nhất UTE SV-STARTUP 2026</b> (Bảng 3), được chọn đi vòng quốc gia</span>
         <span class="en"><b>First Prize, UTE SV-STARTUP 2026</b> (Group 3), selected for the national round</span>
       </div>
       <div class="btns">
-        <a class="btn main" href="https://geo3d.io.vn"><span class="vi">Dùng thử geo3d</span><span class="en">Try geo3d</span> →</a>
-        <a class="btn" href="#geo3d"><span class="vi">Xem dự án</span><span class="en">See the project</span></a>
+        <a class="btn main" href="#du-an"><span class="vi">Xem dự án</span><span class="en">See projects</span> →</a>
+        <a class="btn" href="https://geo3d.io.vn"><span class="vi">Dùng thử geo3d</span><span class="en">Try geo3d</span></a>
       </div>
     </div>
     <div class="stage" id="stage" aria-label="Hình chóp S.ABCD xoay được">
@@ -162,85 +198,129 @@ footer{background:var(--deep);color:#7f91b5;font-size:13px;padding:0 max(5vw,16p
   </div>
 </header>
 
-<section class="figs band" aria-label="Số liệu">
+<section class="figs band" aria-label="Tóm tắt">
   <div class="wrap">
-    <div class="fig"><b>1.374</b><span class="vi">tài khoản đã đăng ký</span><span class="en">registered accounts</span><small class="vi">tính đến 26/11/2026</small><small class="en">as of 26 Nov 2026</small></div>
-    <div class="fig"><b>94,5%</b><span class="vi">đề vẽ đúng ngay lần đầu</span><span class="en">problems drawn right first try</span><small class="vi">bộ chấm 418 đề, 07/12/2026</small><small class="en">418-problem benchmark, 7 Dec 2026</small></div>
-    <div class="fig"><b>131k</b><span class="vi">dòng mã TypeScript/JS</span><span class="en">lines of TypeScript/JS</span><small class="vi">một mình viết và vận hành</small><small class="en">built and run solo</small></div>
-    <div class="fig"><b>3</b><span class="vi">nền tảng: web, PWA, Android</span><span class="en">platforms: web, PWA, Android</span><small class="vi">cùng một tài khoản</small><small class="en">one account everywhere</small></div>
+    <div class="fig"><b>7</b><span class="vi">giải thưởng và danh hiệu</span><span class="en">awards and honours</span><small class="vi">robot, nghiên cứu, khởi nghiệp, Olympic</small><small class="en">robotics, research, startup, olympiad</small></div>
+    <div class="fig"><b>1.374</b><span class="vi">tài khoản dùng geo3d</span><span class="en">geo3d accounts</span><small class="vi">tính đến 26/11/2026</small><small class="en">as of 26 Nov 2026</small></div>
+    <div class="fig"><b>94,5%</b><span class="vi">đề geo3d vẽ đúng lần đầu</span><span class="en">geo3d first-try accuracy</span><small class="vi">bộ chấm 418 đề, 07/12/2026</small><small class="en">418-problem benchmark, 7 Dec 2026</small></div>
+    <div class="fig"><b>6</b><span class="vi">dự án đã làm</span><span class="en">projects built</span><small class="vi">AI, nghiên cứu, web, sự kiện</small><small class="en">AI, research, web, events</small></div>
   </div>
 </section>
 
-<section class="band" id="geo3d">
+<section class="band" id="du-an">
   <div class="wrap">
-    <h2><span class="vi">geo3d: hình học không gian, nhìn thấy được</span><span class="en">geo3d: solid geometry you can see</span></h2>
-    <p class="lead vi">Học sinh lớp 11–12 khó tưởng tượng hình trong không gian, giáo viên mất nhiều thời gian vẽ hình cho đề. geo3d đọc đề bài tiếng Việt, hiểu quan hệ vuông góc, song song, trung điểm, rồi dựng hình 3D chính xác để xoay, cắt và giải.</p>
-    <p class="lead en">Grade 11–12 students struggle to picture solids in space, and teachers spend hours drawing figures for tests. geo3d reads the problem in Vietnamese, understands perpendiculars, parallels and midpoints, then builds an exact 3D figure to rotate, slice and solve.</p>
+    <h2><span class="vi">Dự án</span><span class="en">Projects</span></h2>
+    <p class="lead vi">Một sợi chỉ xuyên suốt: bắt AI làm việc đáng tin, có kiểm chứng, và có người thật dùng.</p>
+    <p class="lead en">One thread runs through them: make AI trustworthy, verifiable, and used by real people.</p>
 
-    <div class="flow">
-      <div class="step"><h3><span class="vi">Gõ đề</span><span class="en">Type</span></h3><p class="vi">Dán đề, chụp ảnh đề, hoặc quét mã QR in trên đề giấy.</p><p class="en">Paste the problem, snap a photo, or scan the QR code printed on a paper test.</p></div>
-      <div class="step"><h3><span class="vi">AI hiểu đề</span><span class="en">AI reads it</span></h3><p class="vi">Mô hình ngôn ngữ chuyển đề thành dữ kiện hình học có cấu trúc.</p><p class="en">An LLM turns the text into structured geometric facts.</p></div>
-      <div class="step"><h3><span class="vi">Kernel kiểm tra</span><span class="en">Kernel checks it</span></h3><p class="vi">Bộ máy hình học tự viết tính toạ độ chính xác và bắt lỗi trước khi vẽ.</p><p class="en">A custom geometry kernel computes exact coordinates and catches mistakes before drawing.</p></div>
-      <div class="step"><h3><span class="vi">Hình 3D + lời giải</span><span class="en">3D + solution</span></h3><p class="vi">Xoay, cắt, đo, xem lời giải từng bước, chia sẻ cho cả lớp.</p><p class="en">Rotate, slice, measure, read a step-by-step solution, share with the class.</p></div>
-    </div>
+    <article class="hero-card">
+      <div class="hc-head">
+        <img src="geo3d-icon.png" alt="" width="56" height="56">
+        <div><h3>geo3d</h3><p class="meta"><span class="vi">2026 · Người sáng lập, làm toàn bộ sản phẩm</span><span class="en">2026 · Founder, built the whole product</span></p></div>
+        <a class="btn main sm" href="https://geo3d.io.vn">geo3d.io.vn →</a>
+      </div>
+      <div class="hc-body">
+        <div>
+          <p class="vi"><b>Vấn đề.</b> Học sinh lớp 11–12 khó hình dung hình không gian; giáo viên mất nhiều giờ vẽ hình cho đề.</p>
+          <p class="en"><b>Problem.</b> Grade 11–12 students can't picture 3D solids; teachers spend hours drawing figures for tests.</p>
+          <p class="vi"><b>Giải pháp.</b> Gõ đề tiếng Việt, AI dịch đề thành mô hình hình học, một bộ máy tất định tự tính và tự kiểm, rồi dựng hình 3D xoay được kèm lời giải. Có Sổ Tay 3D, công cụ cho giáo viên, mã QR trên đề giấy, app Android.</p>
+          <p class="en"><b>Solution.</b> Type the problem in Vietnamese; an LLM translates it into a geometric model, a deterministic engine computes and self-checks, then a rotatable 3D figure appears with a solution. Includes a 3D notebook, teacher tools, QR codes on paper tests and an Android app.</p>
+        </div>
+        <ul class="ticks">
+          <li class="vi">Bộ chấm 418 đề bắt buộc trước mọi thay đổi AI: vẽ đúng lần đầu 94,5%</li>
+          <li class="en">418-problem benchmark gate before any AI change: 94.5% first-try accuracy</li>
+          <li class="vi">Tự vận hành VPS, deploy blue-green không rớt người dùng, sao lưu mỗi đêm</li>
+          <li class="en">Self-hosted VPS, zero-downtime blue-green deploys, nightly backups</li>
+          <li class="vi">Thanh toán PayOS, 48 cờ tính năng, hơn 1.200 file test</li>
+          <li class="en">PayOS payments, 48 feature flags, 1,200+ test files</li>
+        </ul>
+      </div>
+      <div class="tags"><span>React · TypeScript</span><span>Three.js</span><span>Supabase</span><span>LLM (Gemini, Claude)</span><span>Capacitor</span></div>
+    </article>
 
-    <div class="feats">
-      <div class="feat"><h3><span class="vi">Vẽ nhanh, Vẽ kỹ</span><span class="en">Quick &amp; careful draw</span></h3><p class="vi">Hai mức vẽ: nhanh cho bài quen, kỹ cho đề khó với nhiều vòng kiểm.</p><p class="en">Two modes: fast for common problems, careful with multi-pass checks for hard ones.</p></div>
-      <div class="feat"><h3><span class="vi">Giải đề</span><span class="en">Solver</span></h3><p class="vi">Lời giải từng bước gắn với chính hình đang xem.</p><p class="en">Step-by-step solutions tied to the figure on screen.</p></div>
-      <div class="feat"><h3><span class="vi">Sổ Tay 3D</span><span class="en">3D Notebook</span></h3><p class="vi">Sổ ghi chép có hình 3D, dùng trên web, máy tính và Android.</p><p class="en">A notebook with live 3D figures on web, desktop and Android.</p></div>
-      <div class="feat"><h3><span class="vi">Cảnh mô phỏng</span><span class="en">Step scenes</span></h3><p class="vi">Hoạt hình theo từng bước cho Toán, Lý, Hoá.</p><p class="en">Step-by-step animated scenes for maths, physics and chemistry.</p></div>
-      <div class="feat"><h3><span class="vi">Công cụ giáo viên</span><span class="en">Teacher tools</span></h3><p class="vi">Lớp học, giao bài, sinh đề tương tự, vẽ hàng loạt, ngân hàng hình theo SGK, kho chung của tổ.</p><p class="en">Classes, assignments, similar-problem generator, batch drawing, textbook figure bank, department library.</p></div>
-      <div class="feat"><h3><span class="vi">Thư viện cộng đồng</span><span class="en">Community library</span></h3><p class="vi">Giáo viên chia sẻ hình, nhúng vào bài giảng, in kèm mã QR.</p><p class="en">Teachers share figures, embed them in slides, print them with QR codes.</p></div>
+    <div class="cards">
+      <article class="card">
+        <p class="meta">2026 · <span class="vi">Nghiên cứu</span><span class="en">Research</span></p>
+        <h3 class="vi">AI biết từ chối thay vì bịa</h3><h3 class="en">AI that refuses instead of guessing</h3>
+        <p class="vi">Phần nghiên cứu neuro-symbolic của geo3d: LLM chỉ dịch đề, engine tính và tự kiểm, đề thiếu dữ kiện thì từ chối. Tỉ lệ "sai mà vẫn tự tin" chỉ 1,5–6,2%, so với 23–29% khi để LLM giải thẳng.</p>
+        <p class="en">geo3d's neuro-symbolic research: the LLM only translates, the engine computes and self-checks, and under-specified problems are refused. Confidently-wrong rate 1.5–6.2%, versus 23–29% when the LLM solves directly.</p>
+        <div class="bar2"><span class="vi">Hệ của mình</span><span class="en">My system</span><i style="width:21%"></i><em>1,5–6,2%</em></div>
+        <div class="bar2 dim"><span class="vi">LLM giải thẳng</span><span class="en">LLM alone</span><i style="width:100%"></i><em>23–29%</em></div>
+        <a class="more" href="https://github.com/Phuoc2507/geo3d-research">GitHub →</a>
+      </article>
+      <article class="card">
+        <p class="meta">2026 · <span class="vi">Nghiên cứu khoa học cấp 3</span><span class="en">High-school research</span></p>
+        <h3>TreeMath</h3>
+        <p class="vi">Chụp ảnh cây bằng điện thoại, AI nhận diện cây (YOLO, Detectron2), ước tính sinh khối và lượng CO₂ cây hấp thụ. Đề tài đạt giải nghiên cứu khoa học.</p>
+        <p class="en">Snap a tree with a phone; computer vision (YOLO, Detectron2) detects it and estimates biomass and absorbed CO₂. An award-winning science research project.</p>
+        <div class="tags"><span>Python</span><span>YOLO</span><span>Detectron2</span><span>React</span></div>
+        <a class="more" href="https://github.com/Phuoc2507/treemath">GitHub →</a>
+      </article>
+      <article class="card">
+        <p class="meta">2026 · <span class="vi">Tiền thân của geo3d</span><span class="en">geo3d's predecessor</span></p>
+        <h3>OMEGA</h3>
+        <p class="vi">Bộ giải hình học không gian bằng mô hình tự huấn luyện: AI xuất ra ngôn ngữ hình học riêng, engine ký hiệu suy luận và chứng minh. Bài học từ đây thành kiến trúc của geo3d.</p>
+        <p class="en">A solid-geometry solver with a self-trained model: the AI emits a geometry DSL and a symbolic engine reasons and proves. Its lessons became geo3d's architecture.</p>
+        <div class="tags"><span>PyTorch</span><span>Transformers</span><span>SymPy</span></div>
+        <a class="more" href="https://github.com/Phuoc2507/geometry">GitHub →</a>
+      </article>
+      <article class="card">
+        <p class="meta">11/2026 · #BuildHybridAI</p>
+        <h3>geo3d Lens</h3>
+        <p class="vi">Extension Chrome: bôi đen một đề hình học trên bất kỳ trang nào là ra hình 3D đã được code kiểm tra. Kết hợp AI chạy ngay trên máy (Gemini Nano) và AI trên cloud.</p>
+        <p class="en">A Chrome extension: highlight a geometry problem on any page and get a code-checked 3D figure. Combines on-device AI (Gemini Nano) with cloud AI.</p>
+        <div class="tags"><span>Chrome Extension</span><span>Gemini Nano</span><span>Firebase AI Logic</span></div>
+      </article>
+      <article class="card">
+        <p class="meta">10/2026 · <span class="vi">Tổ chức cuộc thi</span><span class="en">Event organising</span></p>
+        <h3>ENGINEEROBOTS 2026</h3>
+        <p class="vi">Cuộc thi robot của khoa Cơ khí, HCM-UTE. Mình làm website cuộc thi và hỗ trợ điều hành một phần cuộc thi.</p>
+        <p class="en">The robotics contest of HCM-UTE's Faculty of Mechanical Engineering. I built the contest website and helped run part of the event.</p>
+        <div class="tags"><span>Next.js</span><span>Supabase</span></div>
+        <a class="more" href="https://github.com/Phuoc2507/engineerobots-2026">GitHub →</a>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="eng band" id="ky-thuat">
+<section class="eng band" id="giai-thuong">
   <div class="wrap">
     <div>
-      <h2><span class="vi">Làm thật, chạy thật</span><span class="en">Built for production</span></h2>
-      <p class="lead vi">geo3d đang phục vụ học sinh và giáo viên thật, nên mọi thay đổi đều được đo trước khi đưa lên.</p>
-      <p class="lead en">geo3d serves real students and teachers, so every change is measured before it ships.</p>
-      <div class="bench" aria-label="Kết quả bộ chấm">
-        <div class="bar"><span>geo3d · Claude Haiku</span><i style="width:94.5%"></i><em>94,5%</em></div>
-        <div class="bar dim"><span class="vi">Mô hình mở chạy local</span><span class="en">Local open model</span><i style="width:56%"></i><em>56,0%</em></div>
-        <p class="src vi">Tỉ lệ vẽ đúng ngay lần đầu, 418 đề × 3 lượt, 07/12/2026.</p>
-        <p class="src en">First-try accuracy, 418 problems × 3 runs, 7 Dec 2026.</p>
-      </div>
-      <div class="stack-list">
-        <span>React + TypeScript</span><span>Vite</span><span>Three.js / R3F</span><span>Supabase</span><span>Node / Express</span><span>Capacitor</span><span>Caddy · systemd</span><span>PayOS</span><span>Playwright · Vitest</span>
-      </div>
+      <h2><span class="vi">Giải thưởng</span><span class="en">Awards</span></h2>
+      <p class="lead vi">Robot, nghiên cứu, khởi nghiệp và Olympic.</p>
+      <p class="lead en">Robotics, research, entrepreneurship and olympiads.</p>
     </div>
-    <ul>
-      <li><b class="vi">Bộ máy hình học riêng</b><b class="en">Custom geometry kernel</b><span class="vi">Viết bằng TypeScript, tính toán số học chính xác, tự kiểm chứng hình trước khi hiển thị.</span><span class="en">TypeScript, exact arithmetic, verifies each figure before it is shown.</span></li>
-      <li><b class="vi">Nhiều mô hình AI, có cổng chấm điểm</b><b class="en">Multi-model AI behind a benchmark gate</b><span class="vi">Điều phối Gemini, Claude, DeepSeek. Mọi thay đổi prompt phải qua bộ chấm 418 đề mẫu.</span><span class="en">Routes between Gemini, Claude and DeepSeek. Every prompt change must pass a 418-problem golden set.</span></li>
-      <li><b class="vi">Tự vận hành máy chủ, deploy không rớt người dùng</b><b class="en">Self-hosted, zero-downtime deploys</b><span class="vi">VPS riêng, chuyển đổi blue-green qua Caddy, quay lui trong vài giây, sao lưu cơ sở dữ liệu mỗi đêm.</span><span class="en">Own VPS, blue-green switch behind Caddy, rollback in seconds, nightly database backups.</span></li>
-      <li><b class="vi">Học từ sự cố</b><b class="en">Learning from incidents</b><span class="vi">Sau một ngày deploy dồn dập làm lỗi tăng vọt, mình đặt luật: không deploy giờ cao điểm, gom thay đổi, có kiểm tra bắt buộc.</span><span class="en">After a rushed release day caused a spike in failures, I set rules: no deploys at peak hours, batched releases, mandatory checks.</span></li>
-      <li><b class="vi">48 cờ tính năng</b><b class="en">48 feature flags</b><span class="vi">Bật tắt tính năng trên production trong vài chục giây, không cần deploy lại.</span><span class="en">Toggle features in production within seconds, no redeploy.</span></li>
-      <li><b class="vi">Kiểm thử dày</b><b class="en">Heavily tested</b><span class="vi">Hơn 1.200 file test đơn vị và kiểm thử đầu cuối bằng Playwright.</span><span class="en">1,200+ unit test files plus Playwright end-to-end tests.</span></li>
+    <ul class="awards">
+      <li class="gold"><time>2026</time><div><b class="vi">Giải Nhất, UTE SV-STARTUP 2026 (Bảng 3)</b><b class="en">First Prize, UTE SV-STARTUP 2026 (Group 3)</b><span class="vi">Dự án geo3d, được chọn đi vòng quốc gia.</span><span class="en">geo3d; selected for the national round.</span></div></li>
+      <li><time>2026</time><div><b class="vi">Thi đấu robot quốc tế tại Bắc Kinh, Trung Quốc</b><b class="en">International robotics contest, Beijing, China</b><span class="todo">Cần xác nhận tên cuộc thi (UBTECH)</span></div></li>
+      <li class="gold"><time>2024</time><div><b class="vi">Giải Nhất, Robo G 2024</b><b class="en">First Prize, Robo G 2024</b><span class="vi">Cuộc thi robot AI toàn quốc (ĐH Văn Lang, IPPTech, UBTech). </span><span class="en">National AI robotics contest (Van Lang University, IPPTech, UBTech). </span><span class="todo">Bảng?</span></div></li>
+      <li><time>…</time><div><b class="vi">Giải Nhì, nghiên cứu khoa học cấp trung học</b><b class="en">Second Prize, high-school science research</b><span class="todo">Cấp, năm, đề tài?</span></div></li>
+      <li><time>…</time><div><b class="vi">Giải Ba, nghiên cứu khoa học cấp trung học</b><b class="en">Third Prize, high-school science research</b><span class="todo">Cấp, năm, đề tài?</span></div></li>
+      <li><time>…</time><div><b class="vi">Giải Ba, cuộc thi Smart City</b><b class="en">Third Prize, Smart City contest</b><span class="todo">Tên cuộc thi, năm, dự án?</span></div></li>
+      <li><time>…</time><div><b class="vi">Học sinh 3 tốt cấp Trung ương</b><b class="en">National "Three Goods" Student</b><span class="todo">Năm?</span></div></li>
+      <li><time>…</time><div><b class="vi">Giải Olympic Vật lý lớp 11</b><b class="en">Physics Olympiad, Grade 11</b><span class="todo">Tên kỳ thi, mức giải, năm?</span></div></li>
     </ul>
   </div>
 </section>
 
-<section class="band" id="hanh-trinh">
+<section class="band" id="hoc-van">
   <div class="wrap two">
-    <div>
-      <h2><span class="vi">Hành trình</span><span class="en">Journey</span></h2>
-      <div class="tl">
-        <div class="win"><time>2026</time><h3 class="vi">Giải Nhất UTE SV-STARTUP 2026, Bảng 3</h3><h3 class="en">First Prize, UTE SV-STARTUP 2026, Group 3</h3><p class="vi">Dự án geo3d. Được chọn đi tiếp vòng quốc gia.</p><p class="en">Project: geo3d. Selected to advance to the national round.</p></div>
-        <div><time>12/2026</time><h3>VNPT AI Hackathon</h3><p class="vi">Track 1 – The Dreamer, chủ đề giáo dục, cùng đội.</p><p class="en">Track 1 – The Dreamer, education theme, with my team.</p></div>
-        <div><time>2026</time><h3 class="vi">Ra mắt geo3d.io.vn</h3><h3 class="en">Launched geo3d.io.vn</h3><p class="vi">Web, PWA, rồi app Android. Có gói trả phí qua PayOS.</p><p class="en">Web, PWA, then Android. Paid plans via PayOS.</p></div>
-        <div><time>…</time><p><span class="todo">Cần bổ sung: cuộc thi, hoạt động khác</span></p></div>
-      </div>
-    </div>
     <div>
       <h2><span class="vi">Học vấn</span><span class="en">Education</span></h2>
       <div class="tl">
         <div><time class="vi">2026 – nay</time><time class="en">2026 – present</time><h3 class="vi">ĐH Sư phạm Kỹ thuật TP.HCM</h3><h3 class="en">HCMC University of Technology and Education</h3><p class="vi">Ngành Robot và Trí tuệ nhân tạo, năm nhất.</p><p class="en">Robotics &amp; Artificial Intelligence, first year.</p></div>
-        <div><time class="vi">Trước 2026</time><time class="en">Before 2026</time><h3 class="vi">THPT Ngô Thời Nhiệm</h3><h3 class="en">Ngo Thoi Nhiem High School</h3><p class="vi">Lớp 12A2. geo3d hiện tặng giáo viên tổ Toán, Lý, Hoá của trường dùng miễn phí.</p><p class="en">Class 12A2. geo3d now gives the school's maths, physics and chemistry teachers free access.</p></div>
+        <div><time class="vi">Đến 2026</time><time class="en">Until 2026</time><h3 class="vi">THPT Ngô Thời Nhiệm</h3><h3 class="en">Ngo Thoi Nhiem High School</h3><p class="vi">Lớp 12A2.</p><p class="en">Class 12A2.</p></div>
       </div>
-      <h2 style="margin-top:36px"><span class="vi">Đội dự thi</span><span class="en">Team</span></h2>
-      <p><span class="todo">Cần bổ sung: tên đội, thành viên, vai trò</span></p>
+    </div>
+    <div>
+      <h2><span class="vi">Mình làm được</span><span class="en">What I do</span></h2>
+      <ul class="skills">
+        <li><b class="vi">AI và LLM</b><b class="en">AI &amp; LLMs</b><span class="vi">Thiết kế luồng LLM, bộ chấm điểm, kiểm chứng đầu ra</span><span class="en">LLM pipelines, benchmarks, output verification</span></li>
+        <li><b class="vi">Thị giác máy tính</b><b class="en">Computer vision</b><span>YOLO, Detectron2, OCR</span></li>
+        <li><b class="vi">Robot</b><b class="en">Robotics</b><span class="vi">Lập trình robot AI thi đấu</span><span class="en">Programming competition AI robots</span></li>
+        <li><b class="vi">Sản phẩm web và 3D</b><b class="en">Web &amp; 3D products</b><span>React, TypeScript, Three.js, Supabase</span></li>
+        <li><b class="vi">Vận hành hệ thống</b><b class="en">Running production</b><span class="vi">VPS, deploy, giám sát, thanh toán</span><span class="en">VPS, deploys, monitoring, payments</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -251,13 +331,13 @@ footer{background:var(--deep);color:#7f91b5;font-size:13px;padding:0 max(5vw,16p
     <p class="lead vi">Mình muốn gặp người cùng quan tâm AI cho giáo dục, robot và sản phẩm có người dùng thật.</p>
     <p class="lead en">I'd love to meet people into AI for education, robotics and products with real users.</p>
     <div class="clist">
-      <a class="btn main" href="https://geo3d.io.vn">geo3d.io.vn</a>
-      <a class="btn" href="https://github.com/Phuoc2507">GitHub · Phuoc2507</a>
+      <a class="btn main" href="https://github.com/Phuoc2507">GitHub · Phuoc2507</a>
+      <a class="btn" href="https://geo3d.io.vn">geo3d.io.vn</a>
       <span class="todo">Cần bổ sung: email, LinkedIn</span>
     </div>
   </div>
 </section>
-<footer><div class="wrap">© 2026 Phước · geo3d.io.vn</div></footer>
+<footer><div class="wrap">© 2026 Phước</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
