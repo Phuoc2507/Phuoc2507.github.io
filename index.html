@@ -552,65 +552,81 @@ html.js .rv.in{opacity:1;transform:none}
     el.setAttribute('aria-label', el.textContent);
   });
 
-  // ===== Hình chóp bằng chuỗi ảnh dựng sẵn (nhẹ hơn vẽ 3D trực tiếp) =====
+  // ===== Hình chóp vẽ bằng Canvas 2D: vài đường thẳng nên rất nhẹ, xoay mượt 60 khung/giây, nét ở mọi màn hình =====
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.getElementById('top');
   const cv = document.getElementById('seq'), cx = cv.getContext('2d');
-  const NB = 40, NR = 72, pad = n => String(n).padStart(3, '0');
-  const load = src => { const im = new Image(); im.decoding = 'async'; im.src = src; im.decode().then(() => { im._d = 1 }, () => {}); return im };
-  const B = [], R = [];
-  const ok = im => im && im._d;
-  let L = null; fetch('img/seq/labels.json').then(r => r.json()).then(j => { L = j; shown = -1 }).catch(() => {});
-  let K = 1, FS = 24;
-  const fit = () => { K = Math.min(2, devicePixelRatio || 1) * cv.clientWidth / 512; FS = Math.max(24, 15 * 512 / Math.max(1, cv.clientWidth)); cv.width = cv.height = Math.round(512 * K); shown = -1 };
-  new ResizeObserver(fit).observe(cv);
-  const labels = (pa, pb, f) => {
-    if (!pa) return;
-    cx.font = `800 ${FS}px "Be Vietnam Pro", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-    for (const k in pa) {
-      const a = pa[k], b = pb ? pb[k] : a, x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f, o = a[2] + (b[2] - a[2]) * f;
-      if (o <= .01) continue;
-      cx.globalAlpha = o; cx.shadowColor = k === 'O' ? '#b37800' : '#3b82f6'; cx.shadowBlur = 12;
-      cx.fillStyle = k === 'O' ? '#ffc531' : '#fff'; cx.fillText(k, x, y);
-    }
-    cx.globalAlpha = 1; cx.shadowBlur = 0;
-  };
-  let mode = still ? 'rot' : 'build', bi = 0, ri = 0, shown = -1, onScreen = true, drag = null, lastY = scrollY, tB = 0;
-  const loadRot = () => { for (let i = 0; i < NR; i++) R[i] = load(`img/seq/r${pad(i)}.webp`) };
-  if (still) loadRot(); else { for (let i = 0; i < NB; i++) B[i] = load(`img/seq/b${pad(i)}.webp`); B[NB - 1].onload = loadRot; setTimeout(loadRot, 2500) }
-  const paint = () => {
-    cx.setTransform(K, 0, 0, K, 0, 0); cx.clearRect(0, 0, 512, 512);
-    if (mode === 'build') { const im = B[bi]; if (ok(im)) { cx.drawImage(im, 0, 0); if (L) labels(L.b[bi], null, 0) } return }
-    const n = ((ri % NR) + NR) % NR, i0 = Math.floor(n), f = n - i0, i1 = (i0 + 1) % NR, a = R[i0], b = R[i1];
-    if (!ok(a)) { if (ok(B[NB - 1])) { cx.drawImage(B[NB - 1], 0, 0); if (L) labels(L.b[NB - 1], null, 0) } return }
-    cx.globalAlpha = 1; cx.drawImage(a, 0, 0);
-    if (f > .02 && ok(b)) { cx.globalAlpha = f; cx.drawImage(b, 0, 0); cx.globalAlpha = 1 }
-    if (L) labels(L.r[i0], L.r[i1], f);
-  };
+  const P = {S:[0,1.9,0], A:[-1.2,0,1.2], B:[1.2,0,1.2], C:[1.2,0,-1.2], D:[-1.2,0,-1.2], O:[0,0,0]};
+  const order = [['A','B'],['B','C'],['C','D'],['D','A'],['S','A'],['S','B'],['S','C'],['S','D']];
+  const edgeAt = order.map((_, i) => .25 + i * .22);
+  const extra = [['S','O','#ffc531',2.25],['A','C','#8fb3f5',2.45],['B','D','#8fb3f5',2.6]];
+  const appear = {S:1.15, A:.1, B:.3, C:.5, D:.7, O:2.3};
+  const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - (1 - t) ** 3;
+  let W = 512, K = 1, FS = 24;
+  const fit = () => { const css = cv.clientWidth || 400; K = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = Math.round(css * K); W = css; FS = Math.max(15, css * .05) };
+  new ResizeObserver(fit).observe(cv); fit();
+  let ry = .7, rx = .42, spin = 0, drag = null, onScreen = true, t0 = null, last = 0, lastY = scrollY;
   new IntersectionObserver(es => { onScreen = es[0].isIntersecting }).observe(hero);
-  hero.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; drag = e.clientX; hero.classList.add('drag') });
-  addEventListener('pointermove', e => { if (drag === null) return; ri -= (e.clientX - drag) * .12; drag = e.clientX });
+  hero.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; drag = [e.clientX, e.clientY]; hero.classList.add('drag') });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag[0]; ry += dx * .01; spin = dx * .01;
+    rx = Math.max(.05, Math.min(1.1, rx + (e.clientY - drag[1]) * .006)); drag = [e.clientX, e.clientY];
+  });
   const end = () => { drag = null; hero.classList.remove('drag') };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
-  let last = 0;
+  // chiếu phối cảnh: xoay quanh trục đứng rồi trục ngang, camera nhìn từ trước
+  const proj = ([x, y, z]) => {
+    const c = Math.cos(ry), s = Math.sin(ry), x1 = x * c + z * s, z1 = -x * s + z * c;
+    const cp = Math.cos(rx), sp = Math.sin(rx), y2 = (y - .75) * cp - z1 * sp, z2 = (y - .75) * sp + z1 * cp;
+    const f = 7.2 / (7.2 - z2), sc = W * .2;
+    return [W / 2 + x1 * sc * f, W * .55 - y2 * sc * f, z2];
+  };
+  const line = (a, b, k, color, w, dash) => {
+    if (k <= 0) return;
+    cx.beginPath(); cx.setLineDash(dash || []); cx.strokeStyle = color; cx.lineWidth = w;
+    cx.moveTo(a[0], a[1]); cx.lineTo(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); cx.stroke();
+  };
+  const poly = (pts, fill) => { cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fillStyle = fill; cx.fill() };
+  const draw = t => {
+    cx.setTransform(K, 0, 0, K, 0, 0); cx.clearRect(0, 0, W, W);
+    const q = {}; for (const k in P) q[k] = proj(P[k]);
+    const far = ['A','B','C','D'].reduce((m, k) => q[k][2] < q[m][2] ? k : m, 'A');
+    const fa = ease((t - 2.2) / .6), sa = ease((t - 2.8) / .6);
+    if (fa > 0) { cx.globalAlpha = fa; for (const [a, b] of [['A','B'],['B','C'],['C','D'],['D','A']]) poly([q.S, q[a], q[b]], 'rgba(157,184,255,.07)'); cx.globalAlpha = 1 }
+    if (sa > 0) poly([q.S, q.A, q.C], `rgba(59,130,246,${(.42 * sa).toFixed(3)})`);
+    const dw = Math.max(1, W / 420);
+    extra.forEach(([a, b, c, at]) => line(q[a], q[b], ease((t - at) / .4), c, dw * 1.2, [5 * dw, 4 * dw]));
+    order.forEach(([a, b], i) => {
+      const hid = a === far || b === far, k = ease((t - edgeAt[i]) / .35);
+      line(q[a], q[b], k, hid ? 'rgba(127,147,189,.9)' : '#e8eefb', hid ? dw * 1.2 : dw * 1.6, hid ? [6 * dw, 5 * dw] : null);
+    });
+    cx.setLineDash([]);
+    cx.font = `800 ${FS}px "Be Vietnam Pro", sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    for (const k in q) {
+      const o = ease((t - appear[k]) / .3); if (o <= 0) continue;
+      const p = q[k], isO = k === 'O';
+      cx.globalAlpha = o; cx.fillStyle = isO ? '#ffc531' : '#fff';
+      cx.beginPath(); cx.arc(p[0], p[1], (isO ? 3 : 4) * dw * (.6 + .4 * o), 0, 7); cx.fill();
+      let lx = p[0], ly = p[1];
+      if (k === 'S') ly -= FS * 1.1; else if (isO) { lx += FS * .8; ly += FS * .3 } else { const c = proj([0, P[k][1], 0]); const dx = p[0] - c[0], dy = p[1] - c[1], d = Math.hypot(dx, dy) || 1; lx += dx / d * FS * 1.1; ly += dy / d * FS * 1.1 }
+      cx.shadowColor = isO ? '#b37800' : '#3b82f6'; cx.shadowBlur = 10; cx.fillText(k, lx, ly); cx.shadowBlur = 0;
+    }
+    cx.globalAlpha = 1;
+  };
   const tick = now => {
     requestAnimationFrame(tick);
-    const dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
     const dy = scrollY - lastY; lastY = scrollY;
     if (!onScreen || document.hidden) return;
-    if (mode === 'build') {
-      if (!tB) { if (!ok(B[0])) return; tB = now }
-      bi = Math.min(NB - 1, Math.floor((now - tB) / 1000 * 15));
-      if (bi === NB - 1 && ok(R[0])) { mode = 'rot'; ri = 0 }
-    } else {
-      if (drag === null && !still) ri += dt * 3.2;
-      ri += dy * .06;
-    }
-    const key = mode === 'build' ? bi : Math.round(ri * 20);
-    if (key !== shown) { shown = key; paint() }
+    if (t0 === null) t0 = now;
+    const t = still ? 99 : (now - t0) / 1000;
+    if (!drag) { spin *= .94; if (!still) ry += dt * .25 + spin * .2 }
+    ry += dy * .004;
+    draw(t);
   };
+  if (document.fonts) document.fonts.ready.then(() => {});
   requestAnimationFrame(tick);
-  if (still) { const draw1 = () => ok(R[0]) ? paint() : setTimeout(draw1, 200); draw1() }
 
   // ===== Hiện dần khi cuộn =====
   const rvSel = '.sec-head > *, .tile, .feature > *, .proj, .award, .alist li, .contact .wrap > *';
