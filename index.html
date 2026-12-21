@@ -16,7 +16,7 @@
 <style>
 :root{color-scheme:dark;--bg:#070b14;--panel:#0d1424;--panel2:#111a2e;--line:#1c2a45;--ink:#e8eefb;--mute:#93a4c3;--blue:#3b82f6;--sky:#7fb0ff;--orange:#f97316;--gold:#ffc531}
 *{box-sizing:border-box;min-width:0}
-html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html[lang=en] .vi,html[lang=vi] .en{display:none!important}
@@ -735,7 +735,7 @@ html.js .rv.in{opacity:1;transform:none}
 
   // ===== Cuộn mượt (Lenis) cho chuột, bỏ qua màn cảm ứng và chế độ giảm chuyển động =====
   if (window.Lenis && !still && matchMedia('(pointer: fine)').matches) {
-    const lenis = new Lenis({lerp: .1, wheelMultiplier: 1, anchors: {offset: -84}});
+    const lenis = new Lenis({lerp: .085, wheelMultiplier: .9, anchors: {offset: -84}});
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf) };
     requestAnimationFrame(raf);
   }
