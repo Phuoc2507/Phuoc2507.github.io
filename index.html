@@ -95,8 +95,9 @@ html.js .hero h1 .c{opacity:0;transform:translateY(.5em) rotate(6deg);filter:blu
 .sky i{position:absolute;width:56px;height:56px;border:1.5px solid #6ea2ff8c;transform-style:preserve-3d;animation:spin 18s linear infinite}
 .sky .s1{left:6%;top:18%}.sky .s2{left:44%;top:10%;border-color:#ffc5318c;width:44px;height:44px;border-radius:8px;animation-duration:22s}.sky .s3{left:84%;top:14%;width:70px;height:70px;clip-path:polygon(50% 0,100% 100%,0 100%);border:0;background:linear-gradient(#6ea2ff40,transparent)}.sky .s4{left:2%;top:58%;width:48px;height:48px;border-radius:50%;animation-duration:26s}.sky .s5{left:58%;top:70%;width:40px;height:40px;transform:rotate(45deg);animation-duration:30s}
 @keyframes spin{to{transform:rotate3d(1,1,0,360deg)}}
-#seq{position:absolute;left:49%;top:11%;width:min(29vw,400px);height:auto;aspect-ratio:1;pointer-events:none}
-@media(max-width:860px){#seq{left:-4vw;top:auto;bottom:24px;width:min(60vw,320px)}}
+#seq{position:absolute;left:0;top:0;width:260px;height:auto;aspect-ratio:1;pointer-events:none;z-index:2}
+.me-cut{z-index:1}
+
 @media (prefers-reduced-motion:reduce){.floor,.sky i{animation:none}}
 
 /* ===== băng chữ chạy ===== */
@@ -228,11 +229,11 @@ html.js .in .bar2 i,html.js .bar2.in i{transform:none}
 
 
 /* ===== ảnh tách nền ở phần đầu ===== */
-.me-glow{position:absolute;right:max(2vw,0px);bottom:-10%;width:min(48vw,700px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#3b82f655,#3b82f61a 45%,transparent 70%);pointer-events:none}
-.me-cut{position:absolute;right:max(1vw,8px);bottom:0;height:min(84%,780px);width:auto;max-width:none;pointer-events:none;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.me-glow{position:absolute;right:max(2vw,0px,calc((100vw - 1500px) / 2));bottom:-10%;width:min(48vw,700px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#3b82f655,#3b82f61a 45%,transparent 70%);pointer-events:none}
+.me-cut{position:absolute;right:max(1vw,8px,calc((100vw - 1340px) / 2));bottom:0;height:min(84%,780px);width:auto;max-width:none;pointer-events:none;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
 html.js .me-cut{opacity:0;transform:translateY(30px);animation:inup 1.2s cubic-bezier(.2,.7,.2,1) .2s forwards}
 @keyframes inup{to{opacity:1;transform:none}}
-@media(max-width:860px){.me-cut{height:min(96vw,420px);right:-12vw}.me-glow{width:90vw;right:-20vw;bottom:-6%}}
+@media(max-width:860px){.me-cut{height:min(96vw,420px);right:-3vw}.me-glow{width:90vw;right:-20vw;bottom:-6%}}
 /* ô ảnh bento: người trên nền thương hiệu */
 .tile.photo{background:radial-gradient(circle at 50% 75%,#2a5bd0,#13254d 55%,#0a1226);display:flex;align-items:flex-end;justify-content:center}
 .tile.photo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:28px 28px;-webkit-mask:radial-gradient(circle at 50% 60%,#000,transparent 75%);mask:radial-gradient(circle at 50% 60%,#000,transparent 75%)}
@@ -563,9 +564,17 @@ html.js .rv.in{opacity:1;transform:none}
   const appear = {S:1.15, A:.1, B:.3, C:.5, D:.7, O:2.3};
   const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - (1 - t) ** 3;
   let W = 512, K = 1, FS = 24;
+  const me = document.querySelector('.me-cut');
+  const place = () => {
+    const r = me.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    if (!r.width) return;
+    const S = Math.round(r.width * .62), hx = r.left - h.left + r.width * .66, hy = r.top - h.top + r.height * .47;
+    cv.style.width = S + 'px'; cv.style.left = Math.round(hx - S * .5) + 'px'; cv.style.top = Math.round(hy - S * .9) + 'px';
+  };
+  new ResizeObserver(place).observe(me); me.addEventListener('load', place); me.addEventListener('animationend', place); addEventListener('resize', place); place();
   const fit = () => { const css = cv.clientWidth || 400; K = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = Math.round(css * K); W = css; FS = Math.max(15, css * .05) };
   new ResizeObserver(fit).observe(cv); fit();
-  let ry = .7, rx = .42, spin = 0, drag = null, onScreen = true, t0 = null, last = 0, lastY = scrollY;
+  let bob = 0, ry = .7, rx = .42, spin = 0, drag = null, onScreen = true, t0 = null, last = 0, lastY = scrollY;
   new IntersectionObserver(es => { onScreen = es[0].isIntersecting }).observe(hero);
   hero.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; drag = [e.clientX, e.clientY]; hero.classList.add('drag') });
   addEventListener('pointermove', e => {
@@ -580,7 +589,7 @@ html.js .rv.in{opacity:1;transform:none}
     const c = Math.cos(ry), s = Math.sin(ry), x1 = x * c + z * s, z1 = -x * s + z * c;
     const cp = Math.cos(rx), sp = Math.sin(rx), y2 = (y - .75) * cp - z1 * sp, z2 = (y - .75) * sp + z1 * cp;
     const f = 7.2 / (7.2 - z2), sc = W * .2;
-    return [W / 2 + x1 * sc * f, W * .55 - y2 * sc * f, z2];
+    return [W / 2 + x1 * sc * f, W * .55 - y2 * sc * f + bob, z2];
   };
   const line = (a, b, k, color, w, dash) => {
     if (k <= 0) return;
@@ -590,6 +599,8 @@ html.js .rv.in{opacity:1;transform:none}
   const poly = (pts, fill) => { cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fillStyle = fill; cx.fill() };
   const draw = t => {
     cx.setTransform(K, 0, 0, K, 0, 0); cx.clearRect(0, 0, W, W);
+    const gl = ease((t - .1) / 1.2), gy = W * .8 + bob * .4;
+    if (gl > 0) { const g = cx.createRadialGradient(W / 2, gy, 0, W / 2, gy, W * .19); g.addColorStop(0, `rgba(96,165,250,${(.45 * gl).toFixed(3)})`); g.addColorStop(1, 'rgba(96,165,250,0)'); cx.fillStyle = g; cx.fillRect(0, 0, W, W) }
     const q = {}; for (const k in P) q[k] = proj(P[k]);
     const far = ['A','B','C','D'].reduce((m, k) => q[k][2] < q[m][2] ? k : m, 'A');
     const fa = ease((t - 2.2) / .6), sa = ease((t - 2.8) / .6);
@@ -623,6 +634,7 @@ html.js .rv.in{opacity:1;transform:none}
     const t = still ? 99 : (now - t0) / 1000;
     if (!drag) { spin *= .94; if (!still) ry += dt * .25 + spin * .2 }
     ry += dy * .004;
+    bob = still ? 0 : Math.sin(now / 900) * W * .015;
     draw(t);
   };
   if (document.fonts) document.fonts.ready.then(() => {});
